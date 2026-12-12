@@ -114,3 +114,32 @@ h1, h2 {
 @media (max-width: 520px) {
   .foot .long { display: none; }
 }
+
+/* The cookie in the corner (cookie/, from my-template patterns/the-cookie): drawn from this site's own colours,
+   so it follows every light the welcome kit offers, and its card in the kit's own surface and type. */
+:root {
+  --cookie-dough: var(--surface-muted);
+  --cookie-edge: var(--accent);
+  --cookie-chip: var(--accent-strong);
+  --cookie-line: 1.4;
+  --cookie-plate: color-mix(in srgb, var(--background) 78%, transparent);
+  --cookie-bg: var(--surface);
+  --cookie-ink: var(--foreground);
+  --cookie-muted: var(--muted);
+  --cookie-rule: var(--border);
+  --cookie-accent: var(--accent);
+  --cookie-on-accent: var(--on-accent);
+  --cookie-focus: var(--accent-strong);
+  --cookie-font: var(--font-body);
+  --cookie-radius: 6px;
+  --cookie-backdrop: var(--arr-backdrop, rgba(0, 0, 0, 0.55));
+}
+.cookie-title {
+  font-family: var(--font-heading);
+  color: var(--heading);
+}
+/* The dock keeps clear of the cookie: its row starts to the right of the cookie's corner, and stays centred. */
+.foot {
+  padding-left: 4.25rem;
+  padding-right: 4.25rem;
+}
