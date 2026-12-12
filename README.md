@@ -163,3 +163,8 @@ These cover ORG's GitHub home: this profile, the entry portal and the AstroLog. 
 (`org-frontend`, `org-backend`) and the first site (`ORG-Website`) aren't licensed yet.
 
 <p align="center"><sub>Where science and spirituality meet. Icons: <a href="https://lucide.dev">Lucide</a> (ISC), in ORG's emerald.</sub></p>
+
+<p align="center">
+  <img alt="Octagon Religious-Research Group on GitHub as a constellation: twenty-four small stars arrive one by one and join into a single constellation, one star for each repository." src="https://raw.githubusercontent.com/Octagon-Religious-Research-Group-ORG/.github/main/profile/assets/banner-constellation.svg" width="100%">
+</p>
+<p align="center"><sub>One star for each repository.</sub></p>
