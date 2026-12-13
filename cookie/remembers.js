@@ -61,7 +61,7 @@ window.REMEMBERS = {
     }
   ],
   writers: {
-    "arrival/arrival.js": "the welcome kit (1.6): keeps the items above, and nothing after “no” or with Global Privacy Control"
+    "arrival/arrival.js": "the welcome kit (1.7): keeps the items above, and nothing after “no” or with Global Privacy Control"
   },
   loadsFrom: [
     {
@@ -89,12 +89,49 @@ window.REMEMBERS = {
     label: "What this site remembers",
     title: "What this site remembers",
     lead: "Everything this site keeps is kept on this device, in this browser's own storage, under the names below. There is nothing else.",
-    sent: "Some files come from elsewhere, and only files: the typefaces from Google Fonts (fonts.googleapis.com and fonts.gstatic.com), the icons from unpkg.com, and the pictures of the people who made changes from GitHub. On the giving and pledge pages, connecting a wallet or checking a signature loads its tools from cdn.jsdelivr.net, only when you press it, and a wallet then talks to its own services. Your browser asks those addresses for files as it would for any page, so they can see that a page asked. Nothing else is sent: there are no trackers, no analytics and no forms, and no cookies are set. The cookie in the corner is a drawing.",
+    sent: "Only files come from the addresses above. Your browser asks them for the files as it would for any page, so they can see that a page asked. On the giving and pledge pages, the wallet tools load only when you press to connect a wallet or check a signature, and a wallet then talks to its own services. Nothing else is sent: there are no trackers, no analytics and no forms, and no cookies are set. The cookie in the corner is a drawing.",
     ask: "Ask this site not to remember",
     asked: "Done. The site has cleared everything above, and from now on it keeps only your answer. Every visit starts in the site's own light, and its welcome is offered once a visit.",
     standing: "This site has been asked not to remember. It keeps only your answer.",
     undo: "Let this site remember again",
     undone: "The site remembers again: your light and motion as they stand now.",
     signal: "This browser sends the Global Privacy Control signal. The site takes that as the same answer: it has cleared everything above and keeps nothing, not even the answer. Every visit starts in the site's own light, and its welcome is offered once a visit."
+  },
+  /* The card in the site's other languages (pass two, 13 December 2026). Written with an AI's help and not yet
+     read by someone who speaks each as their own, like the kit's own words (reviewed: false). */
+  i18n: {
+    es: {
+      words: {
+        label: "Lo que este sitio recuerda",
+        title: "Lo que este sitio recuerda",
+        lead: "Todo lo que este sitio guarda se guarda en este dispositivo, en el almacenamiento propio de este navegador, con los nombres de abajo. No hay nada más.",
+        sent: "De las direcciones de arriba solo llegan archivos. Tu navegador se los pide como lo haría con cualquier página, así que pueden ver que una página los pidió. En las páginas para donar y para el compromiso, las herramientas de la billetera se cargan solo cuando pulsas para conectar una billetera o comprobar una firma, y la billetera habla entonces con sus propios servicios. No se envía nada más: no hay rastreadores, ni analítica, ni formularios, y no se guarda ninguna cookie. La galleta del rincón es un dibujo.",
+        ask: "Pedir a este sitio que no recuerde",
+        asked: "Hecho. El sitio ha borrado todo lo de arriba y, desde ahora, solo guarda tu respuesta. Cada visita empieza con la luz propia del sitio, y su bienvenida se ofrece una vez por visita.",
+        standing: "Se ha pedido a este sitio que no recuerde. Solo guarda tu respuesta.",
+        undo: "Dejar que este sitio vuelva a recordar",
+        undone: "El sitio vuelve a recordar: tu luz y tu movimiento tal como están ahora.",
+        signal: "Este navegador envía la señal Global Privacy Control. El sitio la toma como la misma respuesta: ha borrado todo lo de arriba y no guarda nada, ni siquiera la respuesta. Cada visita empieza con la luz propia del sitio, y su bienvenida se ofrece una vez por visita."
+      },
+      items: {
+        "org-experience": { name: "Tu luz y tu movimiento", text: "La luz, el movimiento y el contraste que elegiste, el modo de lectura y el tamaño de las letras, y cuáles de las bienvenidas de esta dirección ya viste, para que cada página llegue como la dejaste." },
+        "org-experience:visits": { name: "Tu última visita", text: "Cuándo se abrieron por última vez páginas de aquí en este dispositivo, y qué era nuevo entonces, para que el encabezado muestre lo que es nuevo desde entonces." },
+        "org-experience:langnote:*": { name: "Un aviso ya dado", text: "Que en esta visita ya se avisó una vez de que el texto propio de una página aún no está traducido. Se guarda solo en esta pestaña, hasta que se cierre." },
+        "org-light": { name: "La luz, de una versión anterior", text: "La luz elegida antes de que llegara el kit de bienvenida, leída una vez para que la elección se conserve. Ya nada aquí la escribe." },
+        "org-motion": { name: "El movimiento, de una versión anterior", text: "El movimiento elegido antes de que llegara el kit de bienvenida, leído una vez para que la elección se conserve. Ya nada aquí lo escribe." },
+        "org-experience:remember": { name: "Tu respuesta", text: "Se guarda solo si pides a este sitio que no recuerde: la única palabra “no”. Mientras esté ahí, el sitio no guarda nada más." }
+      },
+      loadsFrom: {
+        "fonts.googleapis.com": "la hoja de estilo de las tipografías",
+        "fonts.gstatic.com": "los archivos de las tipografías",
+        "unpkg.com": "el juego de íconos (Phosphor)",
+        "cdn.jsdelivr.net": "solo en las páginas para donar y para el compromiso, cuando se usan: el kit de la billetera y la comprobación de firmas",
+        "github.com": "las fotos de las personas que hicieron cambios, cuando la guía de bienvenida las muestra"
+      },
+      beside: [
+        { title: "Compartido con el registro de cambios", lead: "El registro de cambios de esta dirección usa el mismo kit de bienvenida, así que sus páginas también guardan lo de arriba, y siguen la misma respuesta. Su bienvenida y la de este sitio se guardan por separado: ver una nunca oculta la otra." },
+        { title: "Otras páginas de esta dirección", lead: "La sala de lectura, los procedimientos y las páginas legales de esta dirección no guardan nada. El escritorio de comentarios de X.A.N.D.E.R. guarda aquí una sesión iniciada hasta siete días, si inicias sesión allí (xander-web-session). No está en esta lista, y el botón de aquí no la borra: lo hace el propio Cerrar sesión del escritorio." }
+      ]
+    }
   }
 };
