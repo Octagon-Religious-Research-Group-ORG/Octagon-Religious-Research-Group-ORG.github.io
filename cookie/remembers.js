@@ -83,6 +83,10 @@ window.REMEMBERS = {
     {
       host: "github.com",
       what: "the pictures of the people who made changes, when the welcome guide shows them"
+    },
+    {
+      host: "avatars.githubusercontent.com",
+      what: "the same pictures: GitHub sends the browser here for them"
     }
   ],
   words: {
@@ -126,7 +130,8 @@ window.REMEMBERS = {
         "fonts.gstatic.com": "los archivos de las tipografías",
         "unpkg.com": "el juego de íconos (Phosphor)",
         "cdn.jsdelivr.net": "solo en las páginas para donar y para el compromiso, cuando se usan: el kit de la billetera y la comprobación de firmas",
-        "github.com": "las fotos de las personas que hicieron cambios, cuando la guía de bienvenida las muestra"
+        "github.com": "las fotos de las personas que hicieron cambios, cuando la guía de bienvenida las muestra",
+        "avatars.githubusercontent.com": "las mismas fotos: GitHub envía al navegador aquí por ellas"
       },
       beside: [
         { title: "Compartido con el registro de cambios", lead: "El registro de cambios de esta dirección usa el mismo kit de bienvenida, así que sus páginas también guardan lo de arriba, y siguen la misma respuesta. Su bienvenida y la de este sitio se guardan por separado: ver una nunca oculta la otra." },
