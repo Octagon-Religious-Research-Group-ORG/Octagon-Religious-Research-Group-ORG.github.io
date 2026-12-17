@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" data-arrival-site="portal">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ask X.A.N.D.E.R.: ORG on GitHub</title>
+  <meta name="description" content="Ask a question and see what ORG's own published pages say about it, with the page each answer comes from. No doses, no medical or legal advice, and nothing about anyone." />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="canonical" href="https://octagon-religious-research-group-org.github.io/ask/" />
+  <meta property="og:site_name" content="ORG on GitHub" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://octagon-religious-research-group-org.github.io/ask/" />
+  <meta property="og:title" content="Ask X.A.N.D.E.R.: ORG on GitHub" />
+  <meta property="og:description" content="Ask a question and see what ORG's own published pages say about it, with the page each answer comes from." />
+  <meta property="og:image" content="https://octagon-religious-research-group-org.github.io/social-card.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..600,0..100,0..1&family=Manrope:wght@400;600;700&family=Newsreader:opsz,wght@6..72,400..600&family=Hanken+Grotesk:wght@400;600;700&family=Marcellus&family=Literata:opsz,wght@7..72,400..600&display=swap" />
+  <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css" />
+  <!-- ORG's arrival kit (v1.4), as on every portal page; site.css is the portal's chrome; ask.css the conversation.
+       config.js holds the page's one setting (the helper service's address, empty today); knowledge.js is ORG's own
+       published words for the lookup; ask.js runs it all. Nothing here sets a cookie or stores the conversation. -->
+  <link rel="stylesheet" href="/arrival/arrival.css" />
+  <link rel="stylesheet" href="/cookie/cookie.css">
+  <link rel="stylesheet" href="/arrival/org.css" />
+  <link rel="stylesheet" href="/site.css" />
+  <link rel="stylesheet" href="/ask/ask.css" />
+  <script src="/arrival/org.js"></script>
+  <script src="/arrival/arrival.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <div class="field quiet" aria-hidden="true"><canvas class="marble" id="marble"></canvas><div class="scrim"></div></div>
+
+  <header class="topbar">
+    <a class="topbar-brand" href="/" aria-label="ORG on GitHub, home"><img src="/apple-touch-icon.png" alt="" width="28" height="28" /><span class="arr-brand-text">ORG</span></a>
+    <arrival-nav current="ask"></arrival-nav>
+    <arrival-controls></arrival-controls>
+  </header>
+
+  <main id="main" class="page page-narrow">
+    <nav class="crumbs" aria-label="Breadcrumb"><a href="/"><i class="ph ph-house-simple" aria-hidden="true"></i>Portal</a><span aria-hidden="true">/</span><span aria-current="page">Ask</span></nav>
+    <h1>Ask X.A.N.D.E.R.</h1>
+    <p class="lede">Ask a question, and see what ORG's own published pages say about it, with the page each answer comes from. When they don't say, X.A.N.D.E.R. says so and points you to a person.</p>
+
+    <div class="ask" id="ask">
+      <p class="ask-what">X.A.N.D.E.R. is ORG's research helper, the same one members meet in ORG's Discord. It is not a person and speaks for no one: ORG's members decide together. It gives no doses, no medical or legal advice, no help obtaining anything, and nothing about anyone. In an emergency, call your local emergency services (911 in the United States).</p>
+      <p class="ask-privacy" role="note">Nothing you type leaves this page.</p>
+
+      <div class="ask-log" aria-live="polite" aria-relevant="additions"></div>
+
+      <div class="ask-examples">
+        <p class="ask-src">Try one</p>
+        <ul>
+          <li><button type="button" class="btn" data-q="How does ORG make decisions?">How does ORG make decisions?</button></li>
+          <li><button type="button" class="btn" data-q="What are the octagon temples?">What are the octagon temples?</button></li>
+          <li><button type="button" class="btn" data-q="What research does ORG do?">What research does ORG do?</button></li>
+          <li><button type="button" class="btn" data-q="How do I ask for the members' reading room?">How do I ask for the members' reading room?</button></li>
+        </ul>
+      </div>
+
+      <form class="ask-form">
+        <label for="ask-question">Your question</label>
+        <div class="ask-row">
+          <textarea id="ask-question" rows="2" maxlength="1000" placeholder="For example: what community meetings does ORG hold?"></textarea>
+          <button type="submit" class="btn primary ask-send" disabled><i class="ph ph-paper-plane-tilt" aria-hidden="true"></i><span>Ask</span></button>
+        </div>
+        <p><button type="button" class="btn ask-clear" hidden>Start again</button></p>
+      </form>
+      <noscript><p>Asking needs JavaScript. ORG's own site is <a href="https://orgspirituality.org">orgspirituality.org</a>.</p></noscript>
+    </div>
+  </main>
+
+  <div class="page-foot"><arrival-footer current="ask"></arrival-footer></div>
+
+  <footer class="foot">
+    <div>
+      <b>ORG<span class="long"> · Octagon Religious-Research Group</span></b>
+      <a href="/"><i class="ph ph-house-simple" aria-hidden="true"></i>Portal</a>
+      <a href="/changelog-astro-public/"><i class="ph ph-door-open" aria-hidden="true"></i>Porch</a>
+      <a href="/map/"><i class="ph ph-map-trifold" aria-hidden="true"></i>Map</a>
+      <a href="https://orgspirituality.org/about#contact" data-arrival-open="contact"><i class="ph ph-envelope-simple" aria-hidden="true"></i>Reach out</a>
+      <a href="#arrive" data-arrival-open="splash"><i class="ph ph-hand-waving" aria-hidden="true"></i><span data-arr-word="welcome">Welcome</span></a>
+    </div>
+  </footer>
+
+  <script src="/marble.js" defer></script>
+  <script src="/cookie/remembers.js"></script>
+  <script src="/cookie/cookie.js"></script>
+  <script src="/ask/config.js"></script>
+  <script src="/ask/knowledge.js"></script>
+  <script src="/ask/ask.js"></script>
+</body>
+</html>
