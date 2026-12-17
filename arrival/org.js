@@ -137,6 +137,7 @@
         { id: "library", label: "Library", icon: "books", href: LOG + "/library", priority: 2, note: "Longer write-ups on how it works" },
         { id: "ledger", label: "Ledger", icon: "scroll", href: LOG + "/ledger", priority: 2, note: "Every public change, in plain words" },
         { id: "map", label: "Map", icon: "map-trifold", href: LOG + "/map", hrefs: { portal: ROOT + "/map/" }, priority: 2, note: "Every place, with a picture of each" },
+        { id: "calendar", label: "Calendar", icon: "calendar-blank", href: ROOT + "/calendar/", priority: 2, note: "Ceremonies, meetings and partner calls, in your own calendar app if you like" },
         {
           id: "involved",
           label: "Get involved",
@@ -181,7 +182,7 @@
       label: "ORG, all the ways around",
       groups: [
         { label: "Explore", icon: "compass", items: ["portal", "porch", "changelog", "library", "ledger", "map", "room"] },
-        { label: "Get involved", icon: "hand-heart", items: ["community", "contact", "donate", "pledge", { id: "guide", label: "Welcome guide", icon: "signpost", href: "#welcome", open: "guide" }] },
+        { label: "Get involved", icon: "hand-heart", items: ["community", "calendar", "contact", "donate", "pledge", { id: "guide", label: "Welcome guide", icon: "signpost", href: "#welcome", open: "guide" }] },
         { label: "ORG's sites", icon: "globe-hemisphere-west", items: ["home", "overview", "directions", "lab", "dapp"] },
         { label: "About this build", icon: "wrench", items: ["roadmap", "sustainability", "github", "brand", { id: "contacts", label: "CONTACTS.md", icon: "address-book", href: CONTACTS }, { id: "source", label: "AstroLog source", icon: "code", href: "https://github.com/Octagon-Religious-Research-Group-ORG/changelog-astro-public" }] },
       ],
