@@ -136,6 +136,7 @@
         { id: "changelog", label: "Changelog", icon: "clock-counter-clockwise", href: LOG + "/changelog", priority: 3, note: "What changed, newest first" },
         { id: "library", label: "Library", icon: "books", href: LOG + "/library", priority: 2, note: "Longer write-ups on how it works" },
         { id: "ledger", label: "Ledger", icon: "scroll", href: LOG + "/ledger", priority: 2, note: "Every public change, in plain words" },
+        { id: "ask", label: "Ask", icon: "chat-circle-dots", href: ROOT + "/ask/", priority: 2, note: "Ask X.A.N.D.E.R.: what ORG's own published pages say, with sources" },
         { id: "map", label: "Map", icon: "map-trifold", href: LOG + "/map", hrefs: { portal: ROOT + "/map/" }, priority: 2, note: "Every place, with a picture of each" },
         { id: "calendar", label: "Calendar", icon: "calendar-blank", href: ROOT + "/calendar/", priority: 2, note: "Ceremonies, meetings and partner calls, in your own calendar app if you like" },
         {
