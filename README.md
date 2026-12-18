@@ -5,7 +5,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Octagon-Religious-Research-Group-ORG/.github/main/profile/assets/banner-night.svg">
-    <img alt="Octagon Religious-Research Group. Where science and spirituality meet." src="https://raw.githubusercontent.com/Octagon-Religious-Research-Group-ORG/.github/main/profile/assets/banner-prism.svg" width="100%">
+    <img alt="ORG. Where science and spirituality meet." src="https://raw.githubusercontent.com/Octagon-Religious-Research-Group-ORG/.github/main/profile/assets/banner-prism.svg" width="100%">
   </picture>
 </p>
 <p align="center"><sub><a href="https://octagon-religious-research-group-org.github.io/replay/">Play it again</a></sub></p>
@@ -166,6 +166,6 @@ These cover ORG's GitHub home: this profile, the entry portal and the AstroLog. 
 <p align="center"><sub>Where science and spirituality meet. Icons: <a href="https://lucide.dev">Lucide</a> (ISC), in ORG's emerald.</sub></p>
 
 <p align="center">
-  <img alt="Octagon Religious-Research Group on GitHub as a constellation: twenty-four small stars arrive one by one and join into a single constellation, one star for each repository." src="https://raw.githubusercontent.com/Octagon-Religious-Research-Group-ORG/.github/main/profile/assets/banner-constellation.svg" width="100%">
+  <img alt="ORG on GitHub as a constellation: twenty-four small stars arrive one by one and join into a single constellation, one star for each repository." src="https://raw.githubusercontent.com/Octagon-Religious-Research-Group-ORG/.github/main/profile/assets/banner-constellation.svg" width="100%">
 </p>
 <p align="center"><sub>One star for each repository. <a href="https://octagon-religious-research-group-org.github.io/replay/">Play it again</a> · it also plays again by itself every three minutes</sub></p>
