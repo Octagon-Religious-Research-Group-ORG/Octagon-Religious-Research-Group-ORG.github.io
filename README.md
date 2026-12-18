@@ -5,10 +5,14 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Octagon-Religious-Research-Group-ORG/.github/main/profile/assets/banner-night.svg">
-    <img alt="ORG. Where science and spirituality meet." src="https://raw.githubusercontent.com/Octagon-Religious-Research-Group-ORG/.github/main/profile/assets/banner-prism.svg" width="100%">
+    <img alt="Octagon Religious-Research Group. Where science and spirituality meet." src="https://raw.githubusercontent.com/Octagon-Religious-Research-Group-ORG/.github/main/profile/assets/banner-prism.svg" width="100%">
   </picture>
 </p>
 <p align="center"><sub><a href="https://octagon-religious-research-group-org.github.io/replay/">Play it again</a></sub></p>
+
+<p align="center">
+  <a href="https://octagon-religious-research-group-org.github.io/calendar/"><img alt="ORG Calendar: gatherings, in Google Calendar or any app" src="https://img.shields.io/badge/ORG_Calendar-gatherings,_Google_first-059669?style=for-the-badge&logo=googlecalendar&logoColor=white"></a>
+</p>
 
 <p align="center">
   <a href="https://orgspirituality.org"><img alt="Website: orgspirituality.org" src="https://img.shields.io/badge/website-orgspirituality.org-5800FF?style=flat-square"></a>
@@ -166,6 +170,6 @@ These cover ORG's GitHub home: this profile, the entry portal and the AstroLog. 
 <p align="center"><sub>Where science and spirituality meet. Icons: <a href="https://lucide.dev">Lucide</a> (ISC), in ORG's emerald.</sub></p>
 
 <p align="center">
-  <img alt="ORG on GitHub as a constellation: twenty-four small stars arrive one by one and join into a single constellation, one star for each repository." src="https://raw.githubusercontent.com/Octagon-Religious-Research-Group-ORG/.github/main/profile/assets/banner-constellation.svg" width="100%">
+  <img alt="Octagon Religious-Research Group on GitHub as a constellation: twenty-four small stars arrive one by one and join into a single constellation, one star for each repository." src="https://raw.githubusercontent.com/Octagon-Religious-Research-Group-ORG/.github/main/profile/assets/banner-constellation.svg" width="100%">
 </p>
 <p align="center"><sub>One star for each repository. <a href="https://octagon-religious-research-group-org.github.io/replay/">Play it again</a> · it also plays again by itself every three minutes</sub></p>
