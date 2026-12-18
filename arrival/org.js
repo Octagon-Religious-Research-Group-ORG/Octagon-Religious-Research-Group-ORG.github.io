@@ -370,7 +370,7 @@
     //    science and spirituality meet; a community its members govern. ───────────────────────────
     pledge: {
       href: ROOT + "/pledge/",
-      text: "I support the Octagon Religious-Research Group: a member-governed community where science and spirituality meet, and its work toward octagon temples and research centers where both are practiced side by side.",
+      text: "I support ORG: a member-governed community where science and spirituality meet, and its work toward octagon temples and research centers where both are practiced side by side.",
       intro: "If ORG matters to you, you can say so by signing a short pledge with a crypto wallet. It's free: no gas and no money, and for now nothing is recorded. Signing a pledge doesn't make you a member; <a href=\"" + SITE + "/join\">joining ORG</a> is its own step.",
       note: 'A pledge isn\'t a gift and asks nothing more of you. To give as well, see <a href="' + ROOT + '/donate/">the ways to give</a>.',
     },
