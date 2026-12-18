@@ -44,7 +44,7 @@
   window.ARRIVAL = {
     org: {
       short: "ORG",
-      name: "Octagon Religious-Research Group",
+      name: "ORG",
       motto: "Where science and spirituality meet.",
       about:
         "ORG is a member-governed spiritual and research community. Members propose beliefs and keep the ones most of them agree on, and together they plan octagon-shaped temples and research centers where spirituality and science are practiced side by side.",
