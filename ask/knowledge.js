@@ -57,14 +57,14 @@ window.ORG_ASK_KNOWLEDGE = {
 },
 {
 "id": "631de214fc243edc",
-"title": "Octagon Religious-Research Group (ORG)",
-"heading": "Octagon Religious‑Research Group",
+"title": "ORG",
+"heading": "ORG",
 "url": "https://octagon-religious-research-group-org.github.io/",
 "text": "Where science and spirituality meet. A member-governed spiritual and research community. Members propose beliefs and keep the ones most of them agree on. Press / to search everything here and in the AstroLog. New here? Take the welcome tour ."
 },
 {
 "id": "462a5fb7f7ecbfbd",
-"title": "Octagon Religious-Research Group (ORG)",
+"title": "ORG",
 "heading": "What's changed",
 "url": "https://octagon-religious-research-group-org.github.io/",
 "text": "ORG's AstroLog keeps a plain-language record of the websites, credits who did the work, and explains how the pieces fit together. Into the AstroLog - The AstroLog porch The latest changes, and who made them. - Changelog Every notable change, newest first. - Library Longer write-ups on how the sites are built. - Map Every place these pages lead, each with a picture, and how the code, hosting and previews connect. - Ledger Every public change to ORG's code, in plain words, refreshed daily."

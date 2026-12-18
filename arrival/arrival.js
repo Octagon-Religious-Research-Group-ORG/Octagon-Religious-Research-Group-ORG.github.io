@@ -1421,7 +1421,7 @@
   function splashHTML() {
     return panel(
       '<div class="arr-head">' + markHTML() +
-      '<span class="arr-eyebrow"' + noTr() + ">" + esc(org.short || "") + (org.name ? '<span class="arr-eyebrow-full"> · ' + esc(org.name) + "</span>" : "") + "</span></div>" +
+      '<span class="arr-eyebrow"' + noTr() + ">" + esc(org.short || "") + (org.name && org.name !== org.short ? '<span class="arr-eyebrow-full"> · ' + esc(org.name) + "</span>" : "") + "</span></div>" +
       '<h2 class="arr-title" id="arr-splash-title">' + esc(W.arrive) + "</h2>" +
       '<p class="arr-intro">' + esc(W.intro) + "</p>" +
       notices() +
