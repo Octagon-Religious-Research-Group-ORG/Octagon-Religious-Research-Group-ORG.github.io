@@ -5,7 +5,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/Octagon-Religious-Research-Group-ORG/.github/main/profile/assets/banner-night.svg">
-    <img alt="Octagon Religious-Research Group. Where science and spirituality meet." src="https://raw.githubusercontent.com/Octagon-Religious-Research-Group-ORG/.github/main/profile/assets/banner-prism.svg" width="100%">
+    <img alt="ORG, the Octagon Religious-Research Group. Where science and spirituality meet. A member-governed spiritual and research community, founded by Tripp A." src="https://raw.githubusercontent.com/Octagon-Religious-Research-Group-ORG/.github/main/profile/assets/banner-prism.svg" width="100%">
   </picture>
 </p>
 <p align="center"><sub><a href="https://octagon-religious-research-group-org.github.io/replay/">Play it again</a></sub></p>
