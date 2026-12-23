@@ -28,6 +28,7 @@
     foundIntro: "Here is what ORG's published pages say:",
     none: "I found nothing close to that in ORG's published pages, so I won't guess. ORG's own site, and a person, are the places to ask:",
     fallback: "X.A.N.D.E.R.'s helper service did not answer, so this was looked up on this page instead:",
+    stillSilent: "If X.A.N.D.E.R.'s helper service keeps not answering, the free model X.A.N.D.E.R. runs on may have been retired by its provider. A note to ORG is how X.A.N.D.E.R. gets redeployed on a current one.",
     thinking: "Looking…",
     you: "You",
     helper: "X.A.N.D.E.R.",
@@ -279,6 +280,8 @@
     } else if (reply.kind === "fallback") {
       box.appendChild(el("p", "", TEXT.fallback));
       if (reply.found.length) box.appendChild(sourceList(reply.found, true)); else noneView(box);
+      box.appendChild(el("p", "ask-src", TEXT.stillSilent));
+      if (reply.found.length) box.appendChild(links([{ label: "Every way to reach ORG", href: CONTACT }]));
     } else if (reply.kind === "engine") {
       var md = el("div", "ask-md");
       md.appendChild(markdown(reply.answer));
