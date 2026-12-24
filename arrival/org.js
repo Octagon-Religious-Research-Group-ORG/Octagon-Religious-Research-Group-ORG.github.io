@@ -296,8 +296,10 @@
 
     // ── kit 1.2: the donate page (/donate/) ────────────────────────────────────────────────────
     // ORG's own giving path is the "Direct contribution" section of orgspirituality.org/offerings
-    // (it hands off to PayPal or Venmo); /donate there is a 404. The page links ORG's pages, never a
-    // payment processor directly. The dApp preview's gift page calls itself a preview on a
+    // (it hands off to PayPal or Venmo); /donate there is a 404. The page links ORG's pages, and one
+    // payment page: the PayPal link ORG itself publishes there (orgspirituality.org/offerings, "Direct
+    // contribution", read 2026-12-24; Christopher, the same day: PayPal for now). Take the row out if ORG
+    // stops publishing it, and never add one ORG doesn't publish. The dApp preview's gift page calls itself a preview on a
     // placeholder address, and is linked as exactly that. No wallet address here, ever.
     // Give with crypto (kit v1.3, arrival/give/give.js): one Connect button in the donate page's crypto
     // slot. The Reown project (a public client ID, shared by the fleet's portals for now) must list
@@ -322,6 +324,13 @@
           note: "ORG's own page for giving. Its <em>Direct contribution</em> section lets you give without requesting an item, once, monthly or yearly, and finish the gift with PayPal or Venmo. In ORG's words, it “does not see your account credentials.”",
         },
         {
+          label: "Give by PayPal",
+          icon: "paypal-logo",
+          href: "https://paypal.me/trippaardema",
+          action: "Open ORG's PayPal",
+          note: "The PayPal link ORG publishes under <em>Direct contribution</em> on its offerings page, read there on December 24, 2026. The gift is made on PayPal. Nothing passes through this page.",
+        },
+        {
           label: "How ORG uses gifts",
           icon: "scroll",
           href: SITE + "/gifts-contributions",
@@ -336,10 +345,17 @@
           note: "<strong>A preview, not live.</strong> A web3 gift flow from Christopher's lab. The page says so itself: its address is a placeholder until ORG designates a real one, and sending funds now will not reach ORG.",
         },
       ],
+      // The window every "Donate" link at the foot of a page opens (give-window/give-window.js). It shows
+      // the ways in `give` above and the note below; these are only its own few words.
+      window: {
+        eyebrow: "Donate",
+        title: "Ways to give",
+        more: "Receipts and taxes, thanks by name, and a preview of giving with crypto are on the giving page.",
+        page: "Open the giving page",
+      },
       disclaimer: {
-        placeholder: true,
         title: "About giving",
-        text: "ORG's own words about gifts made through these GitHub pages belong here. Until ORG writes them, this is a placeholder. These pages never take payments or see payment details: gifts are made on orgspirituality.org.",
+        text: "On its gifts and contributions page, read on December 24, 2026, ORG asks anyone who gives to “include a memo of ‘ORG donation’”. These GitHub pages take no payment, hold nothing and never see payment details.",
       },
       ledger: {
         src: ROOT + "/donate/contributors.json",
@@ -609,7 +625,13 @@
         "See the preview": "Ver la vista previa",
         "<strong>A preview, not live.</strong> A web3 gift flow from Christopher's lab. The page says so itself: its address is a placeholder until ORG designates a real one, and sending funds now will not reach ORG.": "<strong>Una vista previa, no en vivo.</strong> Un flujo de regalos web3 del laboratorio de Christopher. La propia página lo dice: su dirección es provisional hasta que ORG designe una real, y enviar fondos ahora no llegará a ORG.",
         "About giving": "Sobre dar",
-        "ORG's own words about gifts made through these GitHub pages belong here. Until ORG writes them, this is a placeholder. These pages never take payments or see payment details: gifts are made on orgspirituality.org.": "Aquí van las propias palabras de ORG sobre los regalos hechos a través de estas páginas de GitHub. Hasta que ORG las escriba, esto es provisional. Estas páginas nunca reciben pagos ni ven datos de pago: los regalos se hacen en orgspirituality.org.",
+        "Ways to give": "Formas de dar",
+        "Receipts and taxes, thanks by name, and a preview of giving with crypto are on the giving page.": "Los recibos e impuestos, los agradecimientos por nombre y una vista previa de cómo dar con cripto están en la página de donaciones.",
+        "Open the giving page": "Abrir la página de donaciones",
+        "Give by PayPal": "Dar por PayPal",
+        "Open ORG's PayPal": "Abrir el PayPal de ORG",
+        "The PayPal link ORG publishes under <em>Direct contribution</em> on its offerings page, read there on December 24, 2026. The gift is made on PayPal. Nothing passes through this page.": "El enlace de PayPal que ORG publica en <em>Direct contribution</em>, en su página de ofrendas, leído ahí el 24 de diciembre de 2026. El regalo se hace en PayPal. Nada pasa por esta página.",
+        "On its gifts and contributions page, read on December 24, 2026, ORG asks anyone who gives to “include a memo of ‘ORG donation’”. These GitHub pages take no payment, hold nothing and never see payment details.": "En su página de donaciones y contribuciones, leída el 24 de diciembre de 2026, ORG pide a quien da que incluya una nota que diga “ORG donation”. Estas páginas de GitHub no reciben pagos, no guardan nada y nunca ven datos de pago.",
         "Contribution ledger": "Registro de contribuciones",
         "People and groups who have given time, skills or gifts to ORG, and said yes to being thanked by name here.": "Personas y grupos que han dado tiempo, habilidades o regalos a ORG, y que aceptaron ser agradecidos por nombre aquí.",
         "Giving from a crypto wallet is planned for this page, through the same wallet connection the dApp preview uses. It isn't open yet.": "Dar desde una billetera cripto está planeado para esta página, con la misma conexión de billetera que usa la vista previa de la dApp. Todavía no está abierto.",
