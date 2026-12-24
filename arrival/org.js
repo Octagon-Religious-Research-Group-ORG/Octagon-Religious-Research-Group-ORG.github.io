@@ -296,10 +296,12 @@
 
     // ── kit 1.2: the donate page (/donate/) ────────────────────────────────────────────────────
     // ORG's own giving path is the "Direct contribution" section of orgspirituality.org/offerings
-    // (it hands off to PayPal or Venmo); /donate there is a 404. The page links ORG's pages, and one
-    // payment page: the PayPal link ORG itself publishes there (orgspirituality.org/offerings, "Direct
-    // contribution", read 2026-12-24; Christopher, the same day: PayPal for now). Take the row out if ORG
-    // stops publishing it, and never add one ORG doesn't publish. The dApp preview's gift page calls itself a preview on a
+    // (it hands off to PayPal or Venmo); /donate there is a 404. The page links ORG's pages, and the
+    // ways ORG itself publishes, read 2026-12-24 (Christopher, the same day: PayPal, then Venmo and Cash App
+    // too): the PayPal and Venmo links under "Direct contribution" on orgspirituality.org/offerings, and the
+    // Cash App name on orgspirituality.org/gifts-contributions. ORG publishes that name with no link, so its
+    // row leads to that page: never build a cash.app address from it. Take a row out if ORG stops publishing
+    // it, and never add one ORG doesn't publish. The dApp preview's gift page calls itself a preview on a
     // placeholder address, and is linked as exactly that. No wallet address here, ever.
     // Give with crypto (kit v1.3, arrival/give/give.js): one Connect button in the donate page's crypto
     // slot. The Reown project (a public client ID, shared by the fleet's portals for now) must list
@@ -329,6 +331,20 @@
           href: "https://paypal.me/trippaardema",
           action: "Open ORG's PayPal",
           note: "The PayPal link ORG publishes under <em>Direct contribution</em> on its offerings page, read there on December 24, 2026. The gift is made on PayPal. Nothing passes through this page.",
+        },
+        {
+          label: "Give by Venmo",
+          icon: "money",
+          href: "https://venmo.com/u/the_org",
+          action: "Open ORG's Venmo",
+          note: "The Venmo link ORG publishes under <em>Direct contribution</em> on its offerings page, as <em>@the_org</em>, read there on December 24, 2026. The gift is made on Venmo. Nothing passes through this page.",
+        },
+        {
+          label: "Give by Cash App",
+          icon: "currency-dollar",
+          href: SITE + "/gifts-contributions",
+          action: "Read it on ORG's page",
+          note: "ORG publishes the Cash App name <strong translate=\"no\">$trippaardema</strong> on its gifts and contributions page, under <em>Cashapp</em>, read there on December 24, 2026. It gives no link, so this button opens that page. The gift is made in Cash App. Nothing passes through this page.",
         },
         {
           label: "How ORG uses gifts",
@@ -631,6 +647,12 @@
         "Give by PayPal": "Dar por PayPal",
         "Open ORG's PayPal": "Abrir el PayPal de ORG",
         "The PayPal link ORG publishes under <em>Direct contribution</em> on its offerings page, read there on December 24, 2026. The gift is made on PayPal. Nothing passes through this page.": "El enlace de PayPal que ORG publica en <em>Direct contribution</em>, en su página de ofrendas, leído ahí el 24 de diciembre de 2026. El regalo se hace en PayPal. Nada pasa por esta página.",
+        "Give by Venmo": "Dar por Venmo",
+        "Open ORG's Venmo": "Abrir el Venmo de ORG",
+        "The Venmo link ORG publishes under <em>Direct contribution</em> on its offerings page, as <em>@the_org</em>, read there on December 24, 2026. The gift is made on Venmo. Nothing passes through this page.": "El enlace de Venmo que ORG publica en <em>Direct contribution</em>, en su página de ofrendas, como <em>@the_org</em>, leído ahí el 24 de diciembre de 2026. El regalo se hace en Venmo. Nada pasa por esta página.",
+        "Give by Cash App": "Dar por Cash App",
+        "Read it on ORG's page": "Leerlo en la página de ORG",
+        "ORG publishes the Cash App name <strong translate=\"no\">$trippaardema</strong> on its gifts and contributions page, under <em>Cashapp</em>, read there on December 24, 2026. It gives no link, so this button opens that page. The gift is made in Cash App. Nothing passes through this page.": "ORG publica el nombre de Cash App <strong translate=\"no\">$trippaardema</strong> en su página de donaciones y contribuciones, bajo <em>Cashapp</em>, leído ahí el 24 de diciembre de 2026. No da enlace, así que este botón abre esa página. El regalo se hace en Cash App. Nada pasa por esta página.",
         "On its gifts and contributions page, read on December 24, 2026, ORG asks anyone who gives to “include a memo of ‘ORG donation’”. These GitHub pages take no payment, hold nothing and never see payment details.": "En su página de donaciones y contribuciones, leída el 24 de diciembre de 2026, ORG pide a quien da que incluya una nota que diga “ORG donation”. Estas páginas de GitHub no reciben pagos, no guardan nada y nunca ven datos de pago.",
         "Contribution ledger": "Registro de contribuciones",
         "People and groups who have given time, skills or gifts to ORG, and said yes to being thanked by name here.": "Personas y grupos que han dado tiempo, habilidades o regalos a ORG, y que aceptaron ser agradecidos por nombre aquí.",
