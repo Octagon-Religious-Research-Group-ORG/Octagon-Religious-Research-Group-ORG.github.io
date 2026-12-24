@@ -143,3 +143,14 @@ h1, h2 {
   padding-left: 4.25rem;
   padding-right: 4.25rem;
 }
+
+/* The give window (give-window/give-window.js): the kit's dialog and give cards, with the headings one step
+   down, since the window's own title is the h2. */
+.give-window-ways { display: grid; gap: 0.8rem; margin: 0.9rem 0 1.25rem; padding: 0; list-style: none; }
+.give-window .arr-give-card h3 {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.45rem; margin: 0 0 0.4rem;
+  font-family: var(--font-heading); font-weight: 400; font-size: 1.25rem; line-height: 1.25; color: var(--heading);
+}
+.give-window .arr-give-card h3 .ph { color: var(--accent); }
+.give-window .arr-disclaimer { margin-bottom: 1rem; }
+.give-window-more { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
