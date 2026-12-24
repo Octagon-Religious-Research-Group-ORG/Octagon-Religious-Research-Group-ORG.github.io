@@ -173,3 +173,5 @@ These cover ORG's GitHub home: this profile, the entry portal and the AstroLog. 
   <img alt="Octagon Religious-Research Group on GitHub as a constellation: twenty-four small stars arrive one by one and join into a single constellation, one star for each repository." src="https://raw.githubusercontent.com/Octagon-Religious-Research-Group-ORG/.github/main/profile/assets/banner-constellation.svg" width="100%">
 </p>
 <p align="center"><sub>One star for each repository. <a href="https://octagon-religious-research-group-org.github.io/replay/">Play it again</a> · it also plays again by itself every three minutes</sub></p>
+
+<p align="center"><sub><a href="https://github.com/Octagon-Religious-Research-Group-ORG/.github/blob/main/DISCLAIMER.md">Disclaimer: offered as it is, in plain words</a></sub></p>
