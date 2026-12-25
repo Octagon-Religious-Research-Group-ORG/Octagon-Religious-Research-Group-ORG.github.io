@@ -66,7 +66,7 @@
 
     modes: [
       { id: "night", name: "Night Sanctuary", note: "Candle-lit indigo, warm gold, and aurora light.", swatch: ["#100e1c", "#e9be72"], dark: true },
-      { id: "prism", name: "Prism Light", note: "Morning light through a prism, soft and bright.", swatch: ["#f5f3fa", "#6b4fa0"] },
+      { id: "prism", name: "Prism Light", note: "Morning light through a prism, soft and bright.", swatch: ["#f1edfa", "#4a22a8"] },
       { id: "stone", name: "Stone & Lapis", note: "Temple stone veined with lapis and gold.", swatch: ["#ecebe6", "#22408a"], calm: true },
       {
         id: "day",
@@ -81,7 +81,9 @@
         },
       },
     ],
-    defaultMode: "night",
+    // Light first since Dec 25, 2026, as on orgspirituality.org; Night Sanctuary is one press away (arrival/sheet.js).
+    // A visitor who has already chosen keeps their choice.
+    defaultMode: "prism",
 
     // Reading mode: one tap for Stone & Lapis (ORG's calmest light), still ink, more contrast, no
     // cursor effects and a comfortable line length; another tap brings back what the visitor had.
