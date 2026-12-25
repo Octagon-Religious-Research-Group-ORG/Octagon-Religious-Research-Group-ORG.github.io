@@ -18,6 +18,7 @@
   <a href="https://orgspirituality.org"><img alt="Website: orgspirituality.org" src="https://img.shields.io/badge/website-orgspirituality.org-5800FF?style=flat-square"></a>
   <a href="https://octagon-religious-research-group-org.github.io/"><img alt="Entry portal" src="https://img.shields.io/badge/entry-portal-9a4dff?style=flat-square"></a>
   <a href="https://octagon-religious-research-group-org.github.io/changelog-astro-public/"><img alt="ORG AstroLog: changelog and library" src="https://img.shields.io/badge/AstroLog-changelog_%26_library-e9be72?style=flat-square"></a>
+  <a href="https://octagon-religious-research-group-org.github.io/reading-room-public/"><img alt="Reading room, for visitors" src="https://img.shields.io/badge/reading_room-for_visitors-047857?style=flat-square"></a>
   <a href="https://octagon-religious-research-group-org.github.io/changelog-astro-public/ledger"><img alt="Ledger: every public change" src="https://img.shields.io/badge/ledger-every_public_change-e65aa8?style=flat-square"></a>
   <a href="https://octagon-religious-research-group-org.github.io/changelog-astro-public/map"><img alt="Map of ORG's sites" src="https://img.shields.io/badge/map-how_it_fits-3ccfe0?style=flat-square"></a>
   <a href="https://drasticstatic.github.io/O-R-G-astro-public/"><img alt="The drasticstatic ORG lab" src="https://img.shields.io/badge/drasticstatic-ORG_lab-6fd84a?style=flat-square"></a>
