@@ -138,10 +138,15 @@ h1, h2 {
   font-family: var(--font-heading);
   color: var(--heading);
 }
-/* The dock keeps clear of the cookie: its row starts to the right of the cookie's corner, and stays centred. */
+/* The dock keeps clear of the cookie: its row starts to the right of the cookie's corner, and ends before
+   the two buttons that go up and down. */
 .foot {
   padding-left: 4.25rem;
-  padding-right: 4.25rem;
+  padding-right: 6.25rem;
+}
+/* Up and down (nav/, from my-template patterns/up-and-down) stand at the right end of the dock. */
+:root {
+  --nav-foot: 2.75rem;
 }
 
 /* The give window (give-window/give-window.js): the kit's dialog and give cards, with the headings one step
