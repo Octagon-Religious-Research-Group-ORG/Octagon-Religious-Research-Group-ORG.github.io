@@ -26,6 +26,8 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 .marble[data-fallback="true"] { background: radial-gradient(60% 55% at 50% 30%, var(--glow), var(--background) 70%); }
 .scrim { position: absolute; inset: 0; background: linear-gradient(to bottom, transparent 0, transparent 30vh, var(--scrim) 62vh); }
 .field.quiet .scrim { background: var(--scrim); }
+/* The sheet's perforation (arrival/sheet.css) lies over the field and under the page. */
+:root { --sheet-over: 0; }
 main, .page-foot { position: relative; z-index: 1; }
 
 /* ── the header: one row at every width (the kit's <arrival-nav> folds what doesn't fit) ── */

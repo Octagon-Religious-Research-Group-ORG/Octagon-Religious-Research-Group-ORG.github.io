@@ -1,0 +1,246 @@
+/*
+ * ORG's sheet of light, for the pages on GitHub: the same printed sheet that lies behind orgspirituality.org
+ * (org-frontend, src/components/blotter/blotter.css), so stepping from there to here feels like one place.
+ *
+ *   ground   ORG's eight tones as still light, its octagon in rings, and the perforation
+ *   tabs     the lists the pages already have, joined along their perforations, one tone to a tab
+ *   voice    in Prism Light only: the site's own thin capitals
+ *   switch   the one button that goes between light and dark (arrival/sheet.js)
+ *
+ * Load it last: after arrival.css, org.css and the site's own stylesheet. It needs no markup, so another page at this
+ * address takes the look by adding this one link and, for the button, arrival/sheet.js after arrival.js.
+ * The looks are the welcome kit's own lights and their words are unchanged: Prism Light is the sheet in light, Night
+ * Sanctuary keeps its marbled ink and gets the perforation, Stone & Lapis (reading mode's calm page) is left as it was.
+ * Nothing here moves. arrival/check-sheet.py checks that the words can be read on it.
+ */
+
+:root {
+  /* The eight wedges, from the top, clockwise (brand-assets). */
+  --w1: #5a43f0;
+  --w2: #9a4dff;
+  --w3: #d04ce8;
+  --w4: #e65aa8;
+  --w5: #f29a3a;
+  --w6: #e4d548;
+  --w7: #6fd84a;
+  --w8: #3ccfe0;
+}
+
+:root[data-theme="prism"] {
+  --sheet-light: 36%;
+  --sheet-core: rgba(250, 247, 255, 0.88);
+  --sheet-tab: rgba(248, 245, 253, 0.8);
+  --sheet-wash: 20%;
+  --sheet-ink: 0.22; /* how much of the marbled ink shows through */
+  --slit: rgba(42, 31, 82, 0.42);
+  --slit-edge: rgba(255, 255, 255, 0.85);
+  --sheet-seam: rgba(42, 31, 82, 0.6);
+}
+:root[data-theme="night"] {
+  --sheet-tab: rgba(26, 23, 48, 0.86);
+  --sheet-wash: 13%;
+  --slit: rgba(238, 232, 246, 0.36);
+  --slit-edge: transparent;
+  --sheet-seam: rgba(238, 232, 246, 0.55);
+}
+/* In the dark, words that lie straight on the marbled ink get a soft pool of the night behind them. */
+:root[data-theme="night"] .field ~ main :is(.hero h1, .tagline, .about, .hint, .section-intro, .sub, .section > h2, .lede, .crumbs) {
+  --pool: rgba(16, 14, 28, 0.8);
+  background: var(--pool);
+  box-shadow: 0 0 0.9rem 0.45rem var(--pool);
+}
+/* The inner pages are for reading: there the whole field steps back a little further. */
+:root[data-theme="night"] .field.quiet .scrim {
+  background: rgba(16, 14, 28, 0.84);
+}
+/* More contrast: the light steps back from the words. */
+:root[data-contrast="more"][data-theme="prism"] {
+  --sheet-light: 14%;
+  --sheet-tab: #f8f5fd;
+  --sheet-wash: 6%;
+  --sheet-ink: 0;
+  --slit: rgba(42, 31, 82, 0.72);
+}
+:root[data-contrast="more"][data-theme="night"] {
+  --sheet-tab: #1a1730;
+  --sheet-wash: 0%;
+  --slit: rgba(238, 232, 246, 0.62);
+}
+
+/* ---- ground ------------------------------------------------------------ */
+
+:root[data-theme="prism"] body {
+  background: none;
+}
+:root[data-theme="prism"] body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    radial-gradient(circle at 50% 42%, var(--sheet-core), transparent 58vmax),
+    conic-gradient(
+      from calc(var(--turn, 0) * 45deg) at 50% 42%,
+      color-mix(in oklab, var(--w1) var(--sheet-light), var(--background)),
+      color-mix(in oklab, var(--w2) var(--sheet-light), var(--background)),
+      color-mix(in oklab, var(--w3) var(--sheet-light), var(--background)),
+      color-mix(in oklab, var(--w4) var(--sheet-light), var(--background)),
+      color-mix(in oklab, var(--w5) var(--sheet-light), var(--background)),
+      color-mix(in oklab, var(--w6) var(--sheet-light), var(--background)),
+      color-mix(in oklab, var(--w7) var(--sheet-light), var(--background)),
+      color-mix(in oklab, var(--w8) var(--sheet-light), var(--background)),
+      color-mix(in oklab, var(--w1) var(--sheet-light), var(--background))
+    );
+}
+/* The perforation (long slits, short bridges) and the octagon's rings: faint where people read, clear at the sides.
+   --sheet-over lifts it above a page's own field (site.css); by itself it lies right behind the page. */
+:root:is([data-theme="prism"], [data-theme="night"]) body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: var(--sheet-over, -1);
+  pointer-events: none;
+  background-repeat: repeat, no-repeat;
+  background-position: 50% 0, 50% 42%;
+  background-size: 72px 72px, 150vmax 150vmax;
+  -webkit-mask-image: linear-gradient(to right, #000 calc(50% - 720px), rgb(0 0 0 / 0.5) calc(50% - 590px) calc(50% + 590px), #000 calc(50% + 720px));
+  mask-image: linear-gradient(to right, #000 calc(50% - 720px), rgb(0 0 0 / 0.5) calc(50% - 590px) calc(50% + 590px), #000 calc(50% + 720px));
+}
+:root[data-theme="prism"] body::after {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke-dasharray='14 4'%3E%3Cpath stroke='%23fff' stroke-opacity='.8' d='M0 1.5h72M1.5 0v72'/%3E%3Cpath stroke='%232a1f52' stroke-opacity='.2' d='M0 .5h72M.5 0v72'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-500 -500 1000 1000' fill='none' stroke='%236b4fa0' stroke-opacity='.2' stroke-width='.55'%3E%3Cpath d='M443.5 183.7L183.7 443.5L-183.7 443.5L-443.5 183.7L-443.5 -183.7L-183.7 -443.5L183.7 -443.5L443.5 -183.7Z'/%3E%3Cpath d='M369.6 153.1L153.1 369.6L-153.1 369.6L-369.6 153.1L-369.6 -153.1L-153.1 -369.6L153.1 -369.6L369.6 -153.1Z'/%3E%3Cpath d='M295.6 122.5L122.5 295.6L-122.5 295.6L-295.6 122.5L-295.6 -122.5L-122.5 -295.6L122.5 -295.6L295.6 -122.5Z'/%3E%3Cpath d='M221.7 91.8L91.8 221.7L-91.8 221.7L-221.7 91.8L-221.7 -91.8L-91.8 -221.7L91.8 -221.7L221.7 -91.8Z'/%3E%3Cpath d='M147.8 61.2L61.2 147.8L-61.2 147.8L-147.8 61.2L-147.8 -61.2L-61.2 -147.8L61.2 -147.8L147.8 -61.2Z'/%3E%3Cpath d='M73.9 30.6L30.6 73.9L-30.6 73.9L-73.9 30.6L-73.9 -30.6L-30.6 -73.9L30.6 -73.9L73.9 -30.6Z'/%3E%3C/svg%3E");
+}
+:root[data-theme="night"] body::after {
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' fill='none' stroke-dasharray='14 4'%3E%3Cpath stroke='%23ece2c4' stroke-opacity='.075' d='M0 .5h72M.5 0v72'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-500 -500 1000 1000' fill='none' stroke='%23e8e0ce' stroke-opacity='.09' stroke-width='.55'%3E%3Cpath d='M443.5 183.7L183.7 443.5L-183.7 443.5L-443.5 183.7L-443.5 -183.7L-183.7 -443.5L183.7 -443.5L443.5 -183.7Z'/%3E%3Cpath d='M369.6 153.1L153.1 369.6L-153.1 369.6L-369.6 153.1L-369.6 -153.1L-153.1 -369.6L153.1 -369.6L369.6 -153.1Z'/%3E%3Cpath d='M295.6 122.5L122.5 295.6L-122.5 295.6L-295.6 122.5L-295.6 -122.5L-122.5 -295.6L122.5 -295.6L295.6 -122.5Z'/%3E%3Cpath d='M221.7 91.8L91.8 221.7L-91.8 221.7L-221.7 91.8L-221.7 -91.8L-91.8 -221.7L91.8 -221.7L221.7 -91.8Z'/%3E%3Cpath d='M147.8 61.2L61.2 147.8L-61.2 147.8L-147.8 61.2L-147.8 -61.2L-61.2 -147.8L61.2 -147.8L147.8 -61.2Z'/%3E%3Cpath d='M73.9 30.6L30.6 73.9L-30.6 73.9L-73.9 30.6L-73.9 -30.6L-30.6 -73.9L30.6 -73.9L73.9 -30.6Z'/%3E%3C/svg%3E");
+}
+/* The marbled ink stays, as colour in the paper: still stirred by the pointer, still resting when motion is Still. */
+:root[data-theme="prism"] .field .marble {
+  opacity: var(--sheet-ink);
+}
+:root[data-theme="prism"] .field .scrim,
+:root[data-theme="prism"] .field .field-scrim {
+  display: none;
+}
+
+/* ---- tabs -------------------------------------------------------------- */
+
+:root:is([data-theme="prism"], [data-theme="night"])
+  :is(.sheet9, .rows, .arr-people:not(.arr-people-compact), .arr-latest, .page-foot arrival-footer) {
+  --slit-x: repeating-linear-gradient(to right, var(--slit) 0 14px, transparent 14px 18px);
+  --slit-y: repeating-linear-gradient(to bottom, var(--slit) 0 14px, transparent 14px 18px);
+  --edge-x: repeating-linear-gradient(to right, var(--slit-edge) 0 14px, transparent 14px 18px);
+  --edge-y: repeating-linear-gradient(to bottom, var(--slit-edge) 0 14px, transparent 14px 18px);
+  background:
+    var(--slit-x) 0 0 / 100% 1px no-repeat,
+    var(--slit-x) 0 100% / 100% 1px no-repeat,
+    var(--slit-y) 0 0 / 1px 100% no-repeat,
+    var(--slit-y) 100% 0 / 1px 100% no-repeat,
+    var(--edge-x) 0 1px / 100% 1px no-repeat,
+    var(--edge-y) 1px 0 / 1px 100% no-repeat,
+    var(--sheet-tab);
+}
+:root:is([data-theme="prism"], [data-theme="night"])
+  :is(.sheet9, .rows, .arr-people:not(.arr-people-compact), .arr-latest) > li {
+  --hue: var(--w1);
+  background: linear-gradient(140deg, color-mix(in srgb, var(--hue) var(--sheet-wash), transparent), transparent 62%);
+}
+:root:is([data-theme="prism"], [data-theme="night"])
+  :is(.rows, .arr-people:not(.arr-people-compact), .arr-latest) > li + li::before {
+  height: 1px;
+  background: var(--slit-x) 0 0 / 100% 1px no-repeat;
+}
+/* The nine doors keep the heavier tear lines they share with the front page of orgspirituality.org. */
+:root:is([data-theme="prism"], [data-theme="night"]) .sheet9.sheet9.sheet9 {
+  --slit: var(--sheet-seam);
+  background:
+    var(--slit-x) 0 100% / 100% 2px no-repeat,
+    var(--slit-y) 100% 0 / 2px 100% no-repeat,
+    var(--sheet-tab);
+}
+:root:is([data-theme="prism"], [data-theme="night"]) .sheet9.sheet9.sheet9 > li {
+  background:
+    var(--slit-x) 0 0 / 100% 2px no-repeat,
+    var(--slit-y) 0 0 / 2px 100% no-repeat,
+    linear-gradient(140deg, color-mix(in srgb, var(--hue) var(--sheet-wash), transparent), transparent 62%);
+}
+/* The eight colours take turns along the sheet, one to a tab. */
+:root[data-theme] :is(.sheet9, .rows, .arr-people, .arr-latest) > li:nth-child(8n + 2) { --hue: var(--w2); }
+:root[data-theme] :is(.sheet9, .rows, .arr-people, .arr-latest) > li:nth-child(8n + 3) { --hue: var(--w3); }
+:root[data-theme] :is(.sheet9, .rows, .arr-people, .arr-latest) > li:nth-child(8n + 4) { --hue: var(--w4); }
+:root[data-theme] :is(.sheet9, .rows, .arr-people, .arr-latest) > li:nth-child(8n + 5) { --hue: var(--w5); }
+:root[data-theme] :is(.sheet9, .rows, .arr-people, .arr-latest) > li:nth-child(8n + 6) { --hue: var(--w6); }
+:root[data-theme] :is(.sheet9, .rows, .arr-people, .arr-latest) > li:nth-child(8n + 7) { --hue: var(--w7); }
+:root[data-theme] :is(.sheet9, .rows, .arr-people, .arr-latest) > li:nth-child(8n + 8) { --hue: var(--w8); }
+
+/* ---- voice ------------------------------------------------------------- */
+
+:root[data-theme="prism"] main h1 {
+  font-weight: 200;
+  letter-spacing: 0;
+  text-transform: uppercase;
+}
+:root[data-theme="prism"] main h2 {
+  font-weight: 300;
+}
+:root[data-theme="prism"] .sheet9 span {
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+/* ---- switch ------------------------------------------------------------ */
+
+.org-look {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  box-sizing: border-box;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--accent);
+  cursor: pointer;
+}
+/* In the dock it stands beside the two buttons that go up and down; the dock's row ends before all three. */
+.foot > .org-look {
+  position: absolute;
+  z-index: 3;
+  top: 50%;
+  right: calc(max(0.6rem, env(safe-area-inset-right, 0px)) + 5.1rem);
+  transform: translateY(-50%);
+}
+.foot:has(> .org-look) {
+  padding-right: 8.75rem;
+}
+.org-look:hover {
+  border-color: currentColor;
+}
+.org-look:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.org-look svg {
+  display: block;
+  width: 18px;
+  height: 18px;
+}
+:root:not([data-theme="night"]) .org-look .to-light,
+:root[data-theme="night"] .org-look .to-dark {
+  display: none;
+}
+
+@media print {
+  :root[data-theme] body::before,
+  :root[data-theme] body::after,
+  .org-look {
+    display: none;
+  }
+}

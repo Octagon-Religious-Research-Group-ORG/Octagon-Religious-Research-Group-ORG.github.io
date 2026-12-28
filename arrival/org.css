@@ -35,27 +35,28 @@
 }
 
 [data-theme="prism"] {
-  --background: #f5f3fa;
+  /* Since Dec 25, 2026 these are the tones and the type of orgspirituality.org's own light look (its blotter.css). */
+  --background: #f1edfa;
   --foreground: #221d33;
   --heading: #221d33;
-  --muted: #5e566e;
-  --surface: #ffffff;
-  --surface-muted: #ece8f6;
-  --border: #dcd5ea;
-  --accent: #6b4fa0;
-  --accent-strong: #553d85;
+  --muted: #4c416a;
+  --surface: #f8f5fd;
+  --surface-muted: #e8e1f6;
+  --border: #c9bfe0;
+  --accent: #4a22a8;
+  --accent-strong: #2a1f52;
   --on-accent: #ffffff;
-  --perf: rgba(34, 29, 51, 0.24);
+  --perf: rgba(42, 31, 82, 0.42);
   --ink: linear-gradient(100deg, #a8417a 0%, #a4621b 30%, #2c7d67 58%, #3a5fa8 80%, #6b4fa0 100%);
-  --scrim: rgba(245, 243, 250, 0.7);
+  --scrim: rgba(241, 237, 250, 0.7);
   --frame: #ffffff;
   --frame-glow: rgba(107, 79, 160, 0.4);
   --halo: #6b4fa0;
-  --glow: #ffffff;
-  --hero-from: #ffffff;
+  --glow: #f8f5fd;
+  --hero-from: #f8f5fd;
   --arr-backdrop: rgba(34, 29, 51, 0.34);
-  --font-heading: "Newsreader", Georgia, serif;
-  --font-body: "Hanken Grotesk", system-ui, sans-serif;
+  --font-heading: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --heading-settings: normal;
   --body-leading: 1.65;
   color-scheme: light;
