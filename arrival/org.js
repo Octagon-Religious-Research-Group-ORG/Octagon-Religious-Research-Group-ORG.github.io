@@ -137,6 +137,7 @@
         { id: "porch", label: "Porch", icon: "door-open", href: LOG + "/", exact: true, priority: 1, note: "The AstroLog's front door" },
         { id: "changelog", label: "Changelog", icon: "clock-counter-clockwise", href: LOG + "/changelog", priority: 3, note: "What changed, newest first" },
         { id: "library", label: "Library", icon: "books", href: LOG + "/library", priority: 2, note: "Longer write-ups on how it works" },
+        { id: "documents", label: "ORG's documents", icon: "files", href: ROOT + "/documents/", priority: 1, note: "What ORG itself has written, each with ORG's own link" },
         { id: "ledger", label: "Ledger", icon: "scroll", href: LOG + "/ledger", priority: 2, note: "Every public change, in plain words" },
         { id: "ask", label: "Ask", icon: "chat-circle-dots", href: ROOT + "/ask/", priority: 2, note: "Ask X.A.N.D.E.R.: what ORG's own published pages say, with sources" },
         { id: "map", label: "Map", icon: "map-trifold", href: LOG + "/map", hrefs: { portal: ROOT + "/map/" }, priority: 2, note: "Every place, with a picture of each" },
@@ -184,7 +185,7 @@
     footer: {
       label: "ORG, all the ways around",
       groups: [
-        { label: "Explore", icon: "compass", items: ["portal", "porch", "changelog", "library", "ledger", "map", "room"] },
+        { label: "Explore", icon: "compass", items: ["portal", "porch", "documents", "changelog", "library", "ledger", "map", "room"] },
         { label: "Get involved", icon: "hand-heart", items: ["community", "calendar", "contact", "donate", "pledge", { id: "guide", label: "Welcome guide", icon: "signpost", href: "#welcome", open: "guide" }] },
         { label: "ORG's sites", icon: "globe-hemisphere-west", items: ["home", "overview", "directions", "lab", "dapp"] },
         { label: "About this build", icon: "wrench", items: ["roadmap", "sustainability", "github", "brand", { id: "contacts", label: "CONTACTS.md", icon: "address-book", href: CONTACTS }, { id: "source", label: "AstroLog source", icon: "code", href: "https://github.com/Octagon-Religious-Research-Group-ORG/changelog-astro-public" }] },
@@ -488,6 +489,7 @@
         { t: "ORG EaMs: ask to join", k: "Telegram, private", i: "lock-simple", h: EAMS, x: "entheo approved members safety training private group approval tripp eam" },
         { t: "Membership form", k: "ORG document", i: "identification-card", h: MEMBERSHIP, x: "join member membership apply form icloud" },
         { t: "ORG overview (document)", k: "ORG document", i: "file-text", h: OVERVIEW, pin: true, x: "overview white paper about icloud pages document" },
+        { t: "ORG's documents", k: "page", i: "files", h: ROOT + "/documents/", pin: true, x: "documents overview membership white paper apple pages icloud list index" },
         { t: "Message Tripp", k: "Telegram", i: "chat-circle-text", h: TRIPP, x: "founder ask question join membership" },
         { t: "Contact Us", k: "orgspirituality.org", i: "address-book", h: SITE + "/about#contact", x: "contact reach telegram signal tripp" },
         { t: "ORG's contacts (CONTACTS.md)", k: "GitHub", i: "address-book", h: CONTACTS, x: "email addresses org webdev gmail reach out" },
@@ -552,6 +554,8 @@
         "What changed, newest first": "Qué cambió, lo más nuevo primero",
         "Library": "Biblioteca",
         "Longer write-ups on how it works": "Textos más largos sobre cómo funciona",
+        "ORG's documents": "Documentos de ORG",
+        "What ORG itself has written, each with ORG's own link": "Lo que ORG ha escrito, cada uno con el enlace propio de ORG",
         "Ledger": "Libro de cambios",
         "Every public change, in plain words": "Cada cambio público, en palabras sencillas",
         "Map": "Mapa",
