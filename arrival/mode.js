@@ -1456,7 +1456,7 @@ function mount() {
   function say(line) {
     clearTimeout(sayTimer);
     said.replaceChildren(...(line ? [make('span', {}, line)] : []));
-    if (line) sayTimer = setTimeout(() => said.replaceChildren(), 14_000);
+    if (line) sayTimer = setTimeout(() => said.replaceChildren(), 16_000);
   }
 
   engine = createEngine(host, (next) => {
