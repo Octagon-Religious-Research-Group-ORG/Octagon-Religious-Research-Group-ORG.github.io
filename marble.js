@@ -120,24 +120,25 @@ function mountMarble(canvas) {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
-  // While the power mode runs (arrival/mode.js) the ink rests: one hand must not stir both.
+  // While the power mode runs (arrival/mode.js) the ink comes to rest: one hand must not
+  // stir both. A stir under way settles first, and the hand's place is kept, so that nothing leaps when the ink moves again.
   const covered = () => document.documentElement.classList.contains("org-mode");
 
   const loop = (now) => {
     raf = 0;
     const dt = Math.min(0.05, (now - last) / 1000);
     last = now;
-    const speed = SPEED[setting().motion] ?? 0;
+    const speed = covered() ? 0 : SPEED[setting().motion] ?? 0;
     time += dt * speed;
     mouse.x += (mouse.tx - mouse.x) * 0.12;
     mouse.y += (mouse.ty - mouse.y) * 0.12;
     stir *= 0.965;
     draw();
-    if (visible && !document.hidden && !covered() && (speed > 0 || stir > 0.002)) raf = requestAnimationFrame(loop);
+    if (visible && !document.hidden && (speed > 0 || stir > 0.002)) raf = requestAnimationFrame(loop);
   };
 
   const kick = () => {
-    if (!raf && visible && !document.hidden && !covered()) {
+    if (!raf && visible && !document.hidden) {
       last = performance.now();
       raf = requestAnimationFrame(loop);
     }
@@ -146,10 +147,14 @@ function mountMarble(canvas) {
   host.addEventListener("pointermove", (e) => {
     if (e.pointerType === "touch") return;
     // Cursor effects off (the arrival kit's switch, or motion still): the ink doesn't stir.
-    if (document.documentElement.dataset.cursor === "off" || covered()) return;
+    if (document.documentElement.dataset.cursor === "off") return;
     const r = canvas.getBoundingClientRect();
     const nx = (e.clientX - r.left) / r.width;
     const ny = 1 - (e.clientY - r.top) / r.height;
+    if (covered()) {
+      if (stir < 0.002) [mouse.x, mouse.y, mouse.tx, mouse.ty] = [nx, ny, nx, ny];
+      return;
+    }
     stir = Math.min(1, stir + Math.hypot(nx - mouse.tx, ny - mouse.ty) * 2.2);
     mouse.tx = nx;
     mouse.ty = ny;
