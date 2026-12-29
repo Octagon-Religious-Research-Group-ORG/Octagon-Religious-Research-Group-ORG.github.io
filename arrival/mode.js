@@ -120,9 +120,10 @@ const CEILING = { words: 0.018, page: 0.09, room: 0.2 };
  * light like a glaze (mode.css, multiply), so the sheet itself never gives way: on the site the page's ground is one
  * tone, and here it is not, and taking the sheet away and giving it back was a jump of its own. These are the darkest
  * a point of the glaze may be. It is paler than on the site, so that ending the mode at its height, when all the ink
- * goes at a stroke, can never change an area by a tenth: 1 - 0.9 is the most there is to take away.
+ * goes at a stroke, cannot change an area by a tenth, also
+ * while the window with its words comes in over it: 1 - 0.92 is the most there is to take away.
  */
-const PAPER = { words: 0.92, page: 0.9 };
+const PAPER = { words: 0.94, page: 0.92 };
 
 /* ================================ the hand ================================ */
 

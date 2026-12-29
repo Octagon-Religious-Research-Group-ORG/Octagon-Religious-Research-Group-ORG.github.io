@@ -511,7 +511,7 @@ html.org-mode main :is(.sheet9 > li, .rows > li, .cal-neighbour-list > li):nth-c
   --om-tint: 0.07;
 }
 :root:is([data-theme='prism'], [data-theme='stone']) .org-mode-early[open] {
-  animation-duration: 3.5s;
+  animation-duration: 4.5s;
   animation-timing-function: linear;
 }
 .org-mode-early.org-mode-early--over[open] {
