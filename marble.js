@@ -120,8 +120,12 @@ function mountMarble(canvas) {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
-  // While the power mode's field has wholly taken its place (arrival/mode.js), the ink rests.
-  const covered = () => document.documentElement.style.getPropertyValue("--org-mode-behind") === "0.000";
+  // While the power mode runs (arrival/mode.js) the ink rests: on a dark page once the mode's own field has wholly taken
+  // its place, on a light one from the start, where it stays in sight under the mode's ink and one hand must not stir both.
+  const covered = () => {
+    const root = document.documentElement;
+    return root.classList.contains("org-mode-paper") || root.style.getPropertyValue("--org-mode-behind") === "0.000";
+  };
 
   const loop = (now) => {
     raf = 0;
@@ -146,7 +150,7 @@ function mountMarble(canvas) {
   host.addEventListener("pointermove", (e) => {
     if (e.pointerType === "touch") return;
     // Cursor effects off (the arrival kit's switch, or motion still): the ink doesn't stir.
-    if (document.documentElement.dataset.cursor === "off") return;
+    if (document.documentElement.dataset.cursor === "off" || covered()) return;
     const r = canvas.getBoundingClientRect();
     const nx = (e.clientX - r.left) / r.width;
     const ny = 1 - (e.clientY - r.top) / r.height;
