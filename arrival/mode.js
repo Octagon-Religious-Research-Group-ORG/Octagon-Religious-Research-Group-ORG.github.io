@@ -1453,11 +1453,17 @@ function mount() {
     else opener.removeAttribute('aria-controls');
   }
 
-  // One line, and gone again after a while. The button that ends the mode stays.
+  // One line, and gone again after a while. The button that ends the mode stays. A line that is no longer true goes in
+  // a few seconds and not at a stroke: three lines of words are a good part of a small area's light.
   function say(line) {
     clearTimeout(sayTimer);
-    said.replaceChildren(...(line ? [make('span', {}, line)] : []));
-    if (line) sayTimer = setTimeout(() => said.replaceChildren(), 16_000);
+    const old = said.firstChild;
+    if (line) said.replaceChildren(make('span', {}, line));
+    else if (old && !state.room && !state.still) {
+      old.style.setProperty('--org-mode-shown', getComputedStyle(old).opacity);
+      old.classList.add('org-mode-said-going');
+    } else said.replaceChildren();
+    if (said.firstChild) sayTimer = setTimeout(() => said.replaceChildren(), line ? 16_000 : 3000);
   }
 
   engine = createEngine(host, (next) => {
