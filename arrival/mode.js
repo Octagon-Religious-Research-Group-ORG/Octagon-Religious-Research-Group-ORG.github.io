@@ -25,7 +25,7 @@ if (window.orgMode) return;
 
 const WORDS = {
   name: 'Power mode',
-  nameLong: 'A DMT-like experience, in light alone',
+  nameLong: 'A DMT-like experience, made only of light on your screen. No sound, and nothing to take.',
   offer: 'Power mode and quiet room: a DMT-like experience in light',
   end: 'End the power mode',
   room: 'Quiet room',
@@ -54,7 +54,9 @@ const WORDS = {
     breath: 'Show a slow breath to follow',
     care: 'Nothing flashes, but patterns move. If moving patterns trouble you, leave this off.',
   },
-  roomHint: 'Move through it. Tap, or press any key, to go back to the page: it goes on there, and comes down by itself. Escape ends it.',
+  /** In the quiet room, where any key does leave it, and a tap as well. */
+  roomHint: 'Press any key to exit',
+  roomHintTouch: 'Press any key or tap to exit',
   roomEnd: 'End it and go back to the plain page',
   slowBreath: 'Slow breath',
 };
@@ -1416,7 +1418,7 @@ function mount() {
       showBreath();
     } } }, WORDS.slowBreath);
     room = make('div', { 'data-org-mode': true, role: 'dialog', 'aria-modal': 'true', 'aria-label': WORDS.room, 'aria-describedby': 'org-mode-hint', tabindex: '-1', class: 'org-mode-room' },
-      make('p', { id: 'org-mode-hint', class: 'org-mode-hint' }, WORDS.roomHint),
+      make('p', { id: 'org-mode-hint', class: 'org-mode-hint' }, matchMedia('(pointer: coarse)').matches ? WORDS.roomHintTouch : WORDS.roomHint),
       make('div', { class: 'org-mode-room-bar', on: { click: (event) => event.stopPropagation() } },
         make('button', { type: 'button', class: 'org-mode-octagon', 'aria-label': WORDS.roomEnd, html: octagon(true), on: { click: () => engine.end() } }),
         breathe));

@@ -345,7 +345,8 @@ html.org-mode main :is(.sheet9 > li, .rows > li, .cal-neighbour-list > li):nth-c
   display: block;
   margin-top: 4px;
   color: var(--om-gold);
-  font-size: 20px;
+  font-size: 19px;
+  line-height: 1.2;
 }
 .org-mode-card p {
   margin: 0 0 14px;
