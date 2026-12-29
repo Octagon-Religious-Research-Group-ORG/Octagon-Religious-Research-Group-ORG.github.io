@@ -120,6 +120,9 @@ function mountMarble(canvas) {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
+  // While the power mode's field has wholly taken its place (arrival/mode.js), the ink rests.
+  const covered = () => document.documentElement.style.getPropertyValue("--org-mode-behind") === "0.000";
+
   const loop = (now) => {
     raf = 0;
     const dt = Math.min(0.05, (now - last) / 1000);
@@ -130,11 +133,11 @@ function mountMarble(canvas) {
     mouse.y += (mouse.ty - mouse.y) * 0.12;
     stir *= 0.965;
     draw();
-    if (visible && !document.hidden && (speed > 0 || stir > 0.002)) raf = requestAnimationFrame(loop);
+    if (visible && !document.hidden && !covered() && (speed > 0 || stir > 0.002)) raf = requestAnimationFrame(loop);
   };
 
   const kick = () => {
-    if (!raf && visible && !document.hidden) {
+    if (!raf && visible && !document.hidden && !covered()) {
       last = performance.now();
       raf = requestAnimationFrame(loop);
     }
@@ -165,6 +168,7 @@ function mountMarble(canvas) {
     draw();
     kick();
   }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme", "data-motion"] });
+  new MutationObserver(kick).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
   document.addEventListener("visibilitychange", kick);
 
   resize();

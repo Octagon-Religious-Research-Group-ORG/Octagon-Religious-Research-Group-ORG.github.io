@@ -81,9 +81,9 @@
         },
       },
     ],
-    // Light first since Dec 25, 2026, as on orgspirituality.org; Night Sanctuary is one press away (arrival/sheet.js).
+    // Dark first since Dec 28, 2026, as on orgspirituality.org; Prism Light is one press away (arrival/sheet.js).
     // A visitor who has already chosen keeps their choice.
-    defaultMode: "prism",
+    defaultMode: "night",
 
     // Reading mode: one tap for Stone & Lapis (ORG's calmest light), still ink, more contrast, no
     // cursor effects and a comfortable line length; another tap brings back what the visitor had.
