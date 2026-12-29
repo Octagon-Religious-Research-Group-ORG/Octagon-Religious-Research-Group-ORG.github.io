@@ -120,12 +120,8 @@ function mountMarble(canvas) {
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
 
-  // While the power mode runs (arrival/mode.js) the ink rests: on a dark page once the mode's own field has wholly taken
-  // its place, on a light one from the start, where it stays in sight under the mode's ink and one hand must not stir both.
-  const covered = () => {
-    const root = document.documentElement;
-    return root.classList.contains("org-mode-paper") || root.style.getPropertyValue("--org-mode-behind") === "0.000";
-  };
+  // While the power mode runs (arrival/mode.js) the ink rests: one hand must not stir both.
+  const covered = () => document.documentElement.classList.contains("org-mode");
 
   const loop = (now) => {
     raf = 0;
