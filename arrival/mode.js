@@ -116,10 +116,13 @@ function breathAt(seconds) {
  */
 const CEILING = { words: 0.018, page: 0.09, room: 0.2 };
 /**
- * On a light page the field is ink on paper instead of light in the dark: here is the darkest a point of it may
- * be, dark words on it keeping their contrast, and a quick hand not making a large area change by a tenth.
+ * On a light page the field is ink instead of light in the dark. Here it is drawn on white and laid over the sheet of
+ * light like a glaze (mode.css, multiply), so the sheet itself never gives way: on the site the page's ground is one
+ * tone, and here it is not, and taking the sheet away and giving it back was a jump of its own. These are the darkest
+ * a point of the glaze may be. It is paler than on the site, so that ending the mode at its height, when all the ink
+ * goes at a stroke, can never change an area by a tenth: 1 - 0.9 is the most there is to take away.
  */
-const PAPER = { words: 0.76, page: 0.7 };
+const PAPER = { words: 0.92, page: 0.9 };
 
 /* ================================ the hand ================================ */
 
@@ -699,6 +702,8 @@ const AFTER = 8;
 const LONG_AWAY = 30 * 60 * 1000;
 /** The site's dark ground; the quiet room is always dark. */
 const DARK = [11, 13, 18];
+/** What the ink is drawn on, over a light page. */
+const WHITE = [255, 255, 255];
 /** The screen's own curve: with it the light changes by the same amount every second. */
 const EVEN = 1 / 2.2;
 /** How much of the room's field lies over a light page that is `there` from 0 to 1, for an even change of light. */
@@ -803,7 +808,7 @@ function createEngine(host, onState) {
         const words = state.room || over ? null : (body?.words ?? null);
         const sinking = SINK[isLight(page) ? 'light' : 'dark'];
         const room = Math.max(state.room ? ease(roomFor, 0, ROOM_RISE) : 0, had * (1 - ease(out, 0, sinking)));
-        const under = state.room || over ? DARK : page;
+        const under = state.room || over ? DARK : isLight(page) ? WHITE : page;
         field?.draw({
             force,
             time,

@@ -54,6 +54,17 @@ html.org-mode {
 html.org-mode [data-org-mode-backdrop] {
   opacity: var(--org-mode-behind, 1) !important;
 }
+/* On a light page the field is a glaze of ink over the sheet, and the sheet, its perforation and the trace of marbled
+   ink in it stay as they are. */
+html.org-mode-paper .org-mode-field:not(.org-mode-over) {
+  z-index: -1;
+  mix-blend-mode: multiply;
+}
+:root.org-mode-paper[data-theme] body::before,
+:root.org-mode-paper[data-theme] body::after,
+:root.org-mode-paper[data-theme="prism"] [data-org-mode-backdrop] {
+  opacity: 1 !important;
+}
 /* Ended: the marbled ink of a dark page comes back by the same light every second. */
 [data-org-mode-returning] {
   animation: org-mode-return 9s linear var(--org-mode-since, 0s) both; /* the seconds: BACK.dark in mode.js */
