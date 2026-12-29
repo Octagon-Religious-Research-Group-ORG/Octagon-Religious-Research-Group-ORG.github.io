@@ -162,9 +162,10 @@ async function film(page, seconds, during) {
   await cdp.send('Page.stopScreencast')
   await cdp.detach()
   if (shots.length < 2) return { most: 0, large: 0, at: '', rate: 0 }
-  const found = await reader.evaluate(async (list) => {
-    const small = []
-    const big = []
+  // in portions: a long film handed over in one piece is more than the browser takes
+  await reader.evaluate(() => (window.reel = { small: [], big: [] }))
+  for (let from = 0; from < shots.length; from += 200) await reader.evaluate(async (list) => {
+    const { small, big } = window.reel
     for (const [, data] of list) {
       const { l } = await window.read('jpeg', data, 64, 43)
       small.push(l)
@@ -177,6 +178,10 @@ async function film(page, seconds, during) {
       })
       big.push(m.map((v, i) => v / n[i]))
     }
+  }, shots.slice(from, from + 200))
+  const found = await reader.evaluate((times) => {
+    const { small, big } = window.reel
+    const list = times.map((t) => [t])
     let most = 0
     for (let k = 0; k < 64 * 43; k++) {
       let ext = small[0][k]
@@ -200,7 +205,7 @@ async function film(page, seconds, during) {
       for (let j = n - 1; j >= 0 && list[n][0] - list[j][0] <= 1; j--) for (let b = 0; b < 48; b++) if (Math.abs(r[b] - big[j][b]) > large) [large, where, pair] = [Math.abs(r[b] - big[j][b]), b, [j, n]]
     })
     return { most, large, pair, when: list[pair[1]][0] - list[0][0], at: `column ${(where % 8) + 1} of 8, row ${Math.floor(where / 8) + 1} of 6`, rate: list.length / (list.at(-1)[0] - list[0][0]) }
-  }, shots)
+  }, shots.map(([t]) => t))
   // FRAMES=folder keeps the two pictures of a jump that is over the limit
   if (process.env.FRAMES && found.large >= 0.1)
     for (const k of found.pair) writeFileSync(`${process.env.FRAMES}/${LOOK}-${++kept}.jpg`, Buffer.from(shots[k][1], 'base64'))

@@ -54,16 +54,20 @@ html.org-mode {
 html.org-mode [data-org-mode-backdrop] {
   opacity: var(--org-mode-behind, 1) !important;
 }
-/* On a light page the field is a glaze of ink over the sheet, and the sheet, its perforation and the trace of marbled
-   ink in it stay as they are. */
+/* On a light page the field is a glaze of ink over the sheet, and the sheet, its perforation and the portal's marbled
+   ink stay as they are. */
 html.org-mode-paper .org-mode-field:not(.org-mode-over) {
   z-index: -1;
   mix-blend-mode: multiply;
 }
 :root.org-mode-paper[data-theme] body::before,
-:root.org-mode-paper[data-theme] body::after,
-:root.org-mode-paper[data-theme="prism"] [data-org-mode-backdrop] {
-  opacity: 1 !important;
+:root.org-mode-paper[data-theme] body::after {
+  opacity: 1;
+}
+/* The portal's marbled ink stands in front of the sheet, and its words in front of that (site.css): the glaze goes
+   between the two. */
+html.org-mode-paper:has([data-org-mode-backdrop]) .org-mode-field:not(.org-mode-over) {
+  z-index: 0;
 }
 /* Ended: the marbled ink of a dark page comes back by the same light every second. */
 [data-org-mode-returning] {

@@ -850,7 +850,7 @@ function createEngine(host, onState) {
     // What is left of the page's own backdrop. The portal's marbled ink is bright on a dark page: it goes and comes by
     // the same light every second, like the page itself on the way to the room.
     function behind() {
-        return isLight(page) ? 1 - bare : (1 - bare) ** EVEN;
+        return isLight(page) ? 1 : (1 - bare) ** EVEN; // on a light page the ink is laid over it (mode.css)
     }
     // Ended with the field in front of it: the backdrop comes back slowly, where it would otherwise be there at a stroke.
     function bringBack() {
