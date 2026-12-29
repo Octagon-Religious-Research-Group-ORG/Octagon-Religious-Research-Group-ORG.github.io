@@ -28,7 +28,7 @@ a { color: var(--accent); text-underline-offset: 0.18em; }
 .field.quiet .scrim { background: var(--scrim); }
 /* The sheet's perforation (arrival/sheet.css) lies over the field and under the page. */
 :root { --sheet-over: 0; }
-main, .page-foot { position: relative; z-index: 1; }
+main, .page-foot, .places { position: relative; z-index: 1; }
 
 /* ── the header: one row at every width (the kit's <arrival-nav> folds what doesn't fit) ── */
 .topbar {
@@ -161,3 +161,24 @@ h1, h2 {
 .give-window .arr-give-card h3 .ph { color: var(--accent); }
 .give-window .arr-disclaimer { margin-bottom: 1rem; }
 .give-window-more { margin: 0; color: var(--muted); font-size: 0.95rem; line-height: 1.55; }
+
+/* The way between ORG's site, this portal and the dApp preview, above the foot of every page: three tabs of the
+   sheet, in the light's own colours. */
+.places {
+  display: grid;
+  max-width: 64rem;
+  margin: 2.5rem auto 1.5rem;
+  padding: 0 1.25rem;
+}
+@media (min-width: 720px) { .places { grid-template-columns: repeat(3, 1fr); } }
+.places > div {
+  --hue: #5a43f0;
+  padding: 1.05rem 1.2rem 1.15rem;
+  border: 1px dashed var(--slit, var(--border));
+  background: linear-gradient(140deg, color-mix(in srgb, var(--hue) 14%, transparent), transparent 62%), var(--sheet-tab, var(--surface));
+}
+.places > div:nth-child(2) { --hue: #e65aa8; }
+.places > div:nth-child(3) { --hue: #3ccfe0; }
+.places :is(a, strong) { color: var(--heading); font-size: 1.05rem; font-weight: 400; }
+.places p { margin: 0.3rem 0 0; color: var(--muted); font-size: 0.9rem; line-height: 1.5; }
+.places em { color: var(--accent); font-style: normal; }
