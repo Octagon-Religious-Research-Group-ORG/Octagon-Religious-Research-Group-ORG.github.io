@@ -10,7 +10,14 @@ const PALETTES = {
   stone: { mode: 2, base: "#ecebe6", inks: ["#22408a", "#a07a2c", "#4d5566", "#f7f6f2"], scale: 0.8 },
 };
 
-const SPEED = { still: 0, gentle: 0.28, vivid: 0.75 };
+const SPEED = { still: 0, gentle: 0.28, vivid: 0.38 };
+// The hand in the ink, however fast the real pointer goes: parts of the window a second it may travel, how strong a stir
+// may be, and how much stronger or weaker it may grow in a second. Without these a quick hand made the ink flash up to
+// 18 times a second; the limit is three (WCAG 2.3.1), and no large area may change by a tenth within a second. Measured
+// in a browser, as the power mode is: measure again after a change.
+const HAND = 0.05;
+const STIR = 0.35;
+const STIR_RATE = 0.07;
 
 const VERT = `attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}`;
 
@@ -91,6 +98,7 @@ function mountMarble(canvas) {
   const host = window;
   let time = 7.3;
   let stir = 0;
+  let pull = 0; // how strong the hand asks the stir to be
   const mouse = { x: 0.62, y: 0.5, tx: 0.62, ty: 0.5 };
   let visible = true;
   let raf = 0;
@@ -121,7 +129,7 @@ function mountMarble(canvas) {
   };
 
   // While the power mode runs (arrival/mode.js) the ink comes to rest: one hand must not
-  // stir both. A stir under way settles first, and the hand's place is kept, so that nothing leaps when the ink moves again.
+  // stir both. A stir under way settles first, so that nothing leaps when the ink moves again.
   const covered = () => document.documentElement.classList.contains("org-mode");
 
   const loop = (now) => {
@@ -130,11 +138,14 @@ function mountMarble(canvas) {
     last = now;
     const speed = covered() ? 0 : SPEED[setting().motion] ?? 0;
     time += dt * speed;
-    mouse.x += (mouse.tx - mouse.x) * 0.12;
-    mouse.y += (mouse.ty - mouse.y) * 0.12;
-    stir *= 0.965;
+    const far = Math.hypot(mouse.tx - mouse.x, mouse.ty - mouse.y);
+    const share = far ? Math.min(1 - Math.exp(-dt * 6), (HAND * dt) / far) : 0;
+    mouse.x += (mouse.tx - mouse.x) * share;
+    mouse.y += (mouse.ty - mouse.y) * share;
+    pull *= Math.exp(-dt);
+    stir += Math.max(-STIR_RATE * dt, Math.min(STIR_RATE * dt, pull - stir));
     draw();
-    if (visible && !document.hidden && (speed > 0 || stir > 0.002)) raf = requestAnimationFrame(loop);
+    if (visible && !document.hidden && (speed > 0 || stir > 0.002 || pull > 0.002)) raf = requestAnimationFrame(loop);
   };
 
   const kick = () => {
@@ -151,13 +162,12 @@ function mountMarble(canvas) {
     const r = canvas.getBoundingClientRect();
     const nx = (e.clientX - r.left) / r.width;
     const ny = 1 - (e.clientY - r.top) / r.height;
-    if (covered()) {
-      if (stir < 0.002) [mouse.x, mouse.y, mouse.tx, mouse.ty] = [nx, ny, nx, ny];
-      return;
-    }
-    stir = Math.min(1, stir + Math.hypot(nx - mouse.tx, ny - mouse.ty) * 2.2);
-    mouse.tx = nx;
-    mouse.ty = ny;
+    // where nothing is stirred the hand's place can change unseen
+    const moved = Math.hypot(nx - mouse.tx, ny - mouse.ty);
+    if (stir < 0.002) [mouse.x, mouse.y] = [nx, ny];
+    if (stir < 0.002 || !covered()) [mouse.tx, mouse.ty] = [nx, ny];
+    if (covered()) return;
+    pull = Math.min(STIR, pull + moved * 2.2);
     kick();
   });
   new IntersectionObserver(([entry]) => {

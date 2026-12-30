@@ -139,8 +139,12 @@ html.org-mode main :is(.sheet9 > li, .rows > li, .cal-neighbour-list > li, .cal-
   box-shadow: 0 0 calc(var(--org-mode-fold, 0) * 34px)
     calc(var(--org-mode-fold, 0) * 3px)
     oklch(
-      0.55 0.17 calc(var(--org-mode-hue, 90) + var(--org-mode-turn) * 45) / 0.5
+      0.55 0.17 calc(var(--org-mode-hue, 90) + var(--org-mode-turn) * 45) / var(--org-mode-glow, 0.5)
     );
+}
+/* the gatherings lie edge to edge, with words close to the edge */
+html.org-mode main .cal-item {
+  --org-mode-glow: 0.28;
 }
 html.org-mode main :is(.sheet9 > li, .rows > li, .cal-neighbour-list > li):nth-child(8n + 1) {
   --org-mode-turn: 1;
