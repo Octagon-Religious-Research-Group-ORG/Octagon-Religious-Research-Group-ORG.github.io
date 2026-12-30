@@ -10,7 +10,7 @@ const PALETTES = {
   stone: { mode: 2, base: "#ecebe6", inks: ["#22408a", "#a07a2c", "#4d5566", "#f7f6f2"], scale: 0.8 },
 };
 
-const SPEED = { still: 0, gentle: 0.28, vivid: 0.38 };
+const SPEED = { still: 0, gentle: 0.16, vivid: 0.24 };
 // The hand in the ink, however fast the real pointer goes: parts of the window a second it may travel, how strong a stir
 // may be, and how much stronger or weaker it may grow in a second. Without these a quick hand made the ink flash up to
 // 18 times a second; the limit is three (WCAG 2.3.1), and no large area may change by a tenth within a second. Measured
