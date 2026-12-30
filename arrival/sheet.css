@@ -220,6 +220,13 @@
 .foot:has(> .org-look) {
   padding-right: 8.75rem;
 }
+/* On a page with no place for it (arrival/shelf.js): the upper right corner. */
+.org-look-corner {
+  position: absolute;
+  z-index: 5;
+  top: 1rem;
+  right: 1rem;
+}
 .org-look:hover {
   border-color: currentColor;
 }
