@@ -7,7 +7,7 @@ Reads the tones from arrival/org.css (the lights) and arrival/sheet.css (the gro
 from marble.js, mixes them as the pages do, and fails under 4.5 to 1 (WCAG AA for text). For Prism Light the ground is
 taken at its strongest, without the core of light, which only helps. Night Sanctuary's marbled ink moves, so its open
 ground is measured in a browser instead; here its plain ground, surfaces and tabs are checked. It also checks that
-light comes first, that the button's two lights exist, and that nothing in sheet.css moves.
+dark comes first, that the button's two lights exist, and that nothing in sheet.css moves.
 """
 import re
 import sys
@@ -76,12 +76,12 @@ for name, selector in (("Prism Light", '[data-theme="prism"]'), ("Night Sanctuar
     if (r := ratio(colour(t["on-accent"])[0], colour(t["accent"])[0])) < 4.5:
         bad.append(f"{name}: words on the accent, {r:.2f}")
 
-if not re.search(r'defaultMode:\s*"prism"', config):
-    bad.append("light does not come first (org.js, defaultMode)")
+if not re.search(r'defaultMode:\s*"night"', config):
+    bad.append("dark does not come first (org.js, defaultMode)")
 for light in ("prism", "night"):
     if f'id: "{light}"' not in config:
         bad.append(f"the button's light {light} is not in org.js")
 if re.search(r"@keyframes|animation|transition", sheet):
     bad.append("something in sheet.css moves")
-print("\n".join("BAD  " + b for b in bad) or "ok: every tone reads at 4.5 or better, light comes first, nothing moves")
+print("\n".join("BAD  " + b for b in bad) or "ok: every tone reads at 4.5 or better, dark comes first, nothing moves")
 sys.exit(bool(bad))
