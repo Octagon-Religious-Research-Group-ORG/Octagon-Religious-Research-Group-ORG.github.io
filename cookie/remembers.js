@@ -61,7 +61,8 @@ window.REMEMBERS = {
     }
   ],
   writers: {
-    "arrival/arrival.js": "the welcome kit (1.7): keeps the items above, and nothing after “no” or with Global Privacy Control"
+    "arrival/arrival.js": "the welcome kit (1.7): keeps the items above, and nothing after “no” or with Global Privacy Control",
+    "arrival/check-mode-light.mjs": "no page loads it: the measuring tool for the power mode, which sets a look in its own test browser. The power mode itself keeps nothing"
   },
   loadsFrom: [
     {
