@@ -114,7 +114,7 @@ function breathAt(seconds) {
  * for ORG's dimmest text to keep its contrast; beside them it stays under 0.1, and a flash needs a change of
  * 0.1. The quiet room has no words, and is held by its slowness as well (check-mode-light.mjs).
  */
-const CEILING = { words: 0.018, page: 0.09, room: 0.2 };
+const CEILING = { words: 0.018, page: 0.09, room: 0.16 }; // the site's room is at 0.2: here one long stroke in it measured 0.108
 /**
  * On a light page the field is ink instead of light in the dark. Here it is drawn on white and laid over the sheet of
  * light like a glaze (mode.css, multiply), so the sheet itself never gives way: on the site the page's ground is one
@@ -371,7 +371,7 @@ void main() {
   float inside = smoothstep(words.x - words.z, words.x + words.z * .2, gl_FragCoord.x)
                * (1. - smoothstep(words.y - words.z * .2, words.y + words.z, gl_FragCoord.x)) * words.w;
   float top = mix(mix(${CEILING.page.toFixed(3)}, ${CEILING.words.toFixed(3)}, inside), ${CEILING.room.toFixed(3)}, room) * .97;
-  light *= .8 * pow(top / ${CEILING.room.toFixed(3)}, .7);                     // dark stays between the lines, whatever the ceiling
+  light *= .8 * pow(top / .2, .7);                     // dark stays between the lines, whatever the ceiling
   float bright = dot(light, vec3(.2126, .7152, .0722));
   light *= pow(1. + pow(bright / top, 4.), -.25);
   bright = dot(light, vec3(.2126, .7152, .0722));
