@@ -57,11 +57,13 @@ window.REMEMBERS = {
     },
     {
       title: "Other pages at this address",
-      lead: "The reading room, the procedures and the legal pages at this address keep nothing. X.A.N.D.E.R.'s feedback desk keeps a sign-in here for up to seven days, if you sign in there (xander-web-session). It is not on this list, and the button here does not clear it: the desk's own Sign out does. The calendar (/calendar/) keeps one thing, the view you last chose there (org-calendar-view), says so in its own foot and forgets it from there; the button here clears it too."
+      lead: "The reading room, the procedures, the legal pages and the pages of X.A.N.D.E.R. and C.A.T.A.L.Y.S.T. keep one thing, your light, under the first name above, and follow the same answer. X.A.N.D.E.R.'s feedback desk also keeps a sign-in here for up to seven days, if you sign in there (xander-web-session). It is not on this list, and the button here does not clear it: the desk's own Sign out does. The calendar (/calendar/) keeps one thing, the view you last chose there (org-calendar-view), says so in its own foot and forgets it from there; the button here clears it too."
     }
   ],
   writers: {
-    "arrival/arrival.js": "the welcome kit (1.7): keeps the items above, and nothing after “no” or with Global Privacy Control"
+    "arrival/arrival.js": "the welcome kit (1.7): keeps the items above, and nothing after “no” or with Global Privacy Control",
+    "arrival/shelf.js": "the light and the one button on ORG's quieter pages at this address: keeps your light under the first name above, and nothing after “no” or with Global Privacy Control",
+    "arrival/check-mode-light.mjs": "no page loads it: the measuring tool for the power mode, which sets a look in its own test browser. The power mode itself keeps nothing"
   },
   loadsFrom: [
     {
@@ -135,7 +137,7 @@ window.REMEMBERS = {
       },
       beside: [
         { title: "Compartido con el registro de cambios", lead: "El registro de cambios de esta dirección usa el mismo kit de bienvenida, así que sus páginas también guardan lo de arriba, y siguen la misma respuesta. Su bienvenida y la de este sitio se guardan por separado: ver una nunca oculta la otra." },
-        { title: "Otras páginas de esta dirección", lead: "La sala de lectura, los procedimientos y las páginas legales de esta dirección no guardan nada. El escritorio de comentarios de X.A.N.D.E.R. guarda aquí una sesión iniciada hasta siete días, si inicias sesión allí (xander-web-session). No está en esta lista, y el botón de aquí no la borra: lo hace el propio Cerrar sesión del escritorio. El calendario (/calendar/) guarda una sola cosa, la vista que elegiste allí por última vez (org-calendar-view), lo dice en su propio pie y la olvida desde allí; el botón de aquí también la borra." }
+        { title: "Otras páginas de esta dirección", lead: "La sala de lectura, los procedimientos, las páginas legales y las páginas de X.A.N.D.E.R. y C.A.T.A.L.Y.S.T. guardan una sola cosa, tu luz, con el primer nombre de arriba, y siguen la misma respuesta. El escritorio de comentarios de X.A.N.D.E.R. guarda además aquí una sesión iniciada hasta siete días, si inicias sesión allí (xander-web-session). No está en esta lista, y el botón de aquí no la borra: lo hace el propio Cerrar sesión del escritorio. El calendario (/calendar/) guarda una sola cosa, la vista que elegiste allí por última vez (org-calendar-view), lo dice en su propio pie y la olvida desde allí; el botón de aquí también la borra." }
       ]
     }
   }

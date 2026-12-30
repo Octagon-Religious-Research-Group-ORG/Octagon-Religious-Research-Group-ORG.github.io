@@ -37,7 +37,7 @@
   --sheet-seam: rgba(42, 31, 82, 0.6);
 }
 :root[data-theme="night"] {
-  --sheet-tab: rgba(26, 23, 48, 0.86);
+  --sheet-tab: rgba(26, 23, 48, 0.93); /* over the brightest of the marbled ink its quiet words still read at 4.5 */
   --sheet-wash: 13%;
   --slit: rgba(238, 232, 246, 0.36);
   --slit-edge: transparent;
@@ -219,6 +219,13 @@
 }
 .foot:has(> .org-look) {
   padding-right: 8.75rem;
+}
+/* On a page with no place for it (arrival/shelf.js): the upper right corner. */
+.org-look-corner {
+  position: absolute;
+  z-index: 5;
+  top: 1rem;
+  right: 1rem;
 }
 .org-look:hover {
   border-color: currentColor;
