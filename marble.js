@@ -15,9 +15,9 @@ const SPEED = { still: 0, gentle: 0.28, vivid: 0.38 };
 // may be, and how much stronger or weaker it may grow in a second. Without these a quick hand made the ink flash up to
 // 18 times a second; the limit is three (WCAG 2.3.1), and no large area may change by a tenth within a second. Measured
 // in a browser, as the power mode is: measure again after a change.
-const HAND = 0.05;
-const STIR = 0.35;
-const STIR_RATE = 0.07;
+const HAND = 0.03;
+const STIR = 0.25;
+const STIR_RATE = 0.045;
 
 const VERT = `attribute vec2 a;void main(){gl_Position=vec4(a,0.0,1.0);}`;
 
