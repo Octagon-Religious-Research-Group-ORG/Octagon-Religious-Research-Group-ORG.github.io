@@ -26,7 +26,7 @@ if (window.orgMode) return;
 const WORDS = {
   name: 'Power mode',
   nameLong: 'A DMT-like experience, made only of light on your screen. No sound, and nothing to take.',
-  offer: 'Power mode and quiet room: a DMT-like experience in light',
+  offer: 'Power mode and quiet room: a DMT-like experience, made only of light on your screen',
   end: 'End the power mode',
   room: 'Quiet room',
   /** While it runs, for a few seconds. */
